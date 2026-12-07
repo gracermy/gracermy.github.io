@@ -73,6 +73,9 @@
     for (const s of schedule) if (s.type === "question" && S.get(`day:${s.day}:judge:${other(id).id}`)?.correct) n++;
     return n;
   }
+  function questionsMarked(id) { // how many of `id`'s guesses the other has marked
+    return schedule.filter((s) => s.type === "question" && S.get(`day:${s.day}:judge:${other(id).id}`)).length;
+  }
 
   // Something on this day is waiting for me to look at or do.
   function needsMe(d) {
@@ -206,10 +209,6 @@
       <header>
         <h1 class="serif">Our Advent Calendar</h1>
         <div class="sub">${nm(CFG.PEOPLE[0].id)} &amp; ${nm(CFG.PEOPLE[1].id)} · December ${CFG.YEAR}</div>
-        ${found("question") ? `<div class="score">
-          <span class="chip">💭 ${nm(me)} guessed ${questionScore(me)} right</span>
-          <span class="chip">💭 ${nm(p)} guessed ${questionScore(p)} right</span>
-        </div>` : ""}
       </header>
       ${hasWallet() ? `<nav class="tabs">
         ${[["calendar", "Calendar"], ["wallet", "Wallet"]]
@@ -293,8 +292,7 @@
       </button>`;
     }).join("");
     return `
-      ${before ? `<p class="notice">The first gift arrives in <strong>${daysTo} day${daysTo === 1 ? "" : "s"}</strong> ❄️</p>`
-        : `<p class="notice">Tap a gift to unwrap it. A gold dot means something's waiting for you.</p>`}
+      ${before ? `<p class="notice">The first gift arrives in <strong>${daysTo} day${daysTo === 1 ? "" : "s"}</strong> ❄️</p>` : ""}
       ${GIFT_DEFS}<div class="grid">${doors}</div>
       <div class="legend">${legendHTML()}</div>`;
   }
@@ -324,6 +322,12 @@
         ? card(key, c, { from: `From ${nm(p)} · day ${day}` })
         : `<div class="coupon"><div class="ct">Sealed 💌</div><div class="cn">Open it on day ${day} first.</div></div>`).join("");
 
+    const scoreHTML = `
+      <section class="panel"><h2 class="serif">Guessing game</h2><p>How well you know each other, from question days.</p>
+        <div class="scoreboard">${[me, p].map((id) => {
+          const n = questionScore(id), of = questionsMarked(id);
+          return `<div class="sb"><div class="sb-n">${n}<span>/${of}</span></div><div class="sb-l">${nm(id)} guessed right</div></div>`;
+        }).join("")}</div></section>`;
     const couponHTML = `
       <section class="panel"><h2 class="serif">For you</h2><p>Coupons ${nm(p)} wrote you. Tap "Use it" when you cash one in.</p>
         <div class="stack two">${forMe || '<p class="empty">Nothing yet.</p>'}</div></section>`;
@@ -334,7 +338,7 @@
       <section class="panel"><h2 class="serif">You gave</h2><p>${nm(p)} decides when to use these.</p>
         <div class="stack two">${gave.map(({ day, key, c }) => card(key, c, { from: `To ${nm(p)} · day ${day}`, canUse: false })).join("") || '<p class="empty">You haven\'t written any yet.</p>'}</div></section>`;
     // Each part of the wallet appears once you've opened your first door of that kind.
-    return (found("coupon") ? couponHTML : "") + (found("spinner") ? datesHTML : "") + (found("coupon") ? gaveHTML : "");
+    return (found("question") ? scoreHTML : "") + (found("coupon") ? couponHTML : "") + (found("spinner") ? datesHTML : "") + (found("coupon") ? gaveHTML : "");
   }
 
   // ── unlocking: no spoilers ──
@@ -342,7 +346,7 @@
   // you've opened a door of that kind.
   function openedByMe(d) { return !!(ls.get(`advent_door_${me}_${d}`) || S.get(`day:${d}:open:${me}`)); }
   function found(type) { return schedule.some((s) => s.type === type && isOpen(s.day) && openedByMe(s.day)); }
-  function hasWallet() { return found("coupon") || found("spinner"); }
+  function hasWallet() { return found("coupon") || found("spinner") || found("question"); }
   function legendHTML() {
     const seen = Object.keys(TYPES).filter(found);
     const left = Object.keys(TYPES).length - seen.length;
@@ -351,7 +355,7 @@
   }
   const UNLOCK = {
     coupon: "💌 Love coupons unlocked: your Wallet is open",
-    question: "💭 Question day unlocked: the scoreboard is on",
+    question: "💭 Question day unlocked: your scores are in the Wallet",
     spinner: "🎡 Date spinner unlocked: dates go in your Wallet",
     memory: "📸 Memory day unlocked",
     challenge: "✨ Tiny challenge unlocked",

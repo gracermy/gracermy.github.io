@@ -335,6 +335,11 @@ nav.tabs button.on { background: var(--cream); color: var(--ink); }
 .panel { background: var(--card); color: var(--ink); border-radius: 20px; padding: 20px; margin-bottom: 16px; }
 .panel h2 { font-size: 28px; margin-bottom: 4px; }
 .panel > p { color: var(--ink-soft); margin-bottom: 12px; }
+.scoreboard { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sb { background: var(--soft); border-radius: 16px; padding: 14px 10px; text-align: center; }
+.sb-n { font-family: "Instrument Serif", serif; font-size: 44px; line-height: 1; color: var(--ink); }
+.sb-n span { font-size: 22px; color: var(--ink-soft); }
+.sb-l { margin-top: 6px; font-size: 14px; color: var(--ink-soft); }
 .stack { display: grid; gap: 12px; }
 @media (min-width: 640px) { .stack.two { grid-template-columns: 1fr 1fr; } }
 .empty { color: var(--ink-soft); font-style: italic; }
