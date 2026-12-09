@@ -848,6 +848,18 @@ textarea.copybox{width:100%;height:180px;font:12.5px ui-monospace,Menlo,monospac
 .tips .card h3{font-size:15px;margin-bottom:6px}
 .tips ul{margin:0;padding-left:18px;font-size:13.5px}
 .tips li{margin-bottom:4px}
+.syncbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;color:var(--muted);margin:-4px 0 12px}
+.syncbar .sync-dot{font-size:11px;color:var(--muted)}
+.syncbar.s-ok .sync-dot,.syncbar.s-saving .sync-dot{color:#3d8a3d}
+.syncbar.s-saving .sync-dot{animation:pulse 1s infinite}
+.syncbar.s-locked,.syncbar.s-setup{color:#7a4b10}
+.syncbar.s-locked .sync-dot,.syncbar.s-setup .sync-dot{display:inline-flex;width:16px;height:16px;border-radius:50%;background:#e6a23c;color:#fff;align-items:center;justify-content:center;font-weight:700}
+@keyframes pulse{50%{opacity:.3}}
+.passbox{position:fixed;inset:0;z-index:3000;background:rgba(28,34,48,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.passbox[hidden]{display:none}
+.passbox form{width:100%;max-width:380px}
+.passbox input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:4px}
+.passbox .passerr{min-height:1.2em;margin:6px 0 0;font-size:13px;color:#a33}
 footer{color:var(--muted);font-size:12px;padding:20px 0 40px;border-top:1px solid var(--line)}
 
 @media (max-width:760px){
@@ -1353,6 +1365,7 @@ var DAYS = [
 
 var KIND_LABEL = {landmark:'Landmark', shop:'Shopping', cafe:'Cafés', food:'Food', activity:'Activity', event:'Seasonal event', rest:'Rest', transit:'Transport', daytrip:'Day trip', nye:'Countdown spot'};
 </script>
+<script src="../finance/config.js"></script>
 <script>(function(){
 'use strict';
 var CITY_C = {busan:'var(--busan)', seoul:'var(--seoul)', trip:'var(--trip)', nye:'var(--nye)', transit:'var(--transit)'};
@@ -1361,38 +1374,149 @@ var KIND_HEX = {landmark:'#c24a12', shop:'#b0367a', cafe:'#8a5a2b', food:'#d08a1
 var CITY_NAME = {busan:'Busan', seoul:'Seoul', transit:'Busan → Seoul', nye:'Seoul · NYE', trip:'Day trip'};
 Object.keys(O).forEach(function(k){ O[k].id=k; });
 var DAYMAP = {}; DAYS.forEach(function(d){ DAYMAP[d.id]=d; });
-var LS = 'kr-trip-2026-27-v2';
+/* ---------- shared state (Supabase, see korea/setup.sql) ----------
+   Every choice is one key: "pick:d4:a" -> option id, "mode:d5" -> day trip id,
+   "visited:s-x" -> true. Anyone can read the plan; saving needs the trip
+   password, entered once per device. The page checks for other people's
+   changes every few seconds. */
+var LS_OLD = 'kr-trip-2026-27-v2';          // picks saved on one device, before sharing
+var LS_CACHE = 'kr-trip-shared-cache-v1';   // last shared plan this device saw (offline / fast start)
+var LS_PASS = 'kr-trip-pass';
+var FIN = window.FINANCE_CONFIG || {};
+var REMOTE = !!(FIN.SUPABASE_URL && FIN.SUPABASE_ANON_KEY && FIN.SUPABASE_URL.indexOf('YOUR-PROJECT')<0);
+var POLL_MS = 5000;
 
-/* ---------- state ---------- */
 var S = {picks:{}, modes:{}, visited:{}, hideVisited:false};
+var KV = {}, inflight = {}, pending = {};
+var since = null, flushing = false, loadedOnce = false;
+var sync = REMOTE ? 'loading' : 'local';   // loading | ok | saving | offline | locked | setup | local
+var legacy = null;
 var fromShare = false;
-function loadBaked(){ try{ var el=document.getElementById('baked-plan'); var j=JSON.parse(el.textContent||'null'); if(j&&typeof j==='object') return j; }catch(e){} return null; }
-function decodeHash(){
-  var m=(location.hash||'').match(/plan=([A-Za-z0-9_\-]+)/); if(!m) return null;
-  try{ var b=m[1].replace(/-/g,'+').replace(/_/g,'/'); while(b.length%4) b+='='; return JSON.parse(atob(b)); }catch(e){ return null; }
+
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ if(v==null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){} }
+function hasKeys(o){ return !!o && Object.keys(o).length>0; }
+
+function rebuild(){
+  var all = Object.assign({}, KV, inflight, pending);
+  S = {picks:{}, modes:{}, visited:{}, hideVisited:S.hideVisited};
+  Object.keys(all).forEach(function(k){
+    var v=all[k]; if(v==null) return; var p=k.split(':');
+    if(p[0]==='pick' && DAYMAP[p[1]] && O[v]){ S.picks[p[1]]=S.picks[p[1]]||{}; S.picks[p[1]][p[2]]=v; }
+    else if(p[0]==='mode' && DAYMAP[p[1]] && (v==='city' || O[v])) S.modes[p[1]]=v;
+    else if(p[0]==='visited' && O[p[1]]) S.visited[p[1]]=true;
+  });
 }
-function applyState(j){
-  if(!j) return;
-  S.picks = j.p||j.picks||{}; S.modes = j.m||j.modes||{};
-  S.visited = {}; (j.v||[]).forEach(function(id){ S.visited[id]=true; });
-  if(j.visited && !Array.isArray(j.visited)) S.visited=j.visited;
+
+function rpc(fn,args){
+  return fetch(FIN.SUPABASE_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:FIN.SUPABASE_ANON_KEY,Authorization:'Bearer '+FIN.SUPABASE_ANON_KEY},body:JSON.stringify(args)})
+    .then(function(res){ return res.json().catch(function(){ return null; }).then(function(b){
+      if(!res.ok){ var e=new Error((b&&b.message)||('Request failed ('+res.status+')')); e.wrongPassword=!!(b&&b.code==='28P01'); e.notSetUp=!!(b&&b.code==='PGRST202')||res.status===404; throw e; }
+      return b;
+    }); });
 }
-(function init(){
-  var baked=loadBaked(); if(baked) applyState(baked);
-  var shared=decodeHash();
-  if(shared){ applyState(shared); fromShare=true; }
-  else { try{ var ls=localStorage.getItem(LS); if(ls) applyState(JSON.parse(ls)); }catch(e){} }
-})();
-function compact(){
-  var p={}; DAYS.forEach(function(d){ d.slots.forEach(function(s){ if(s.fixed) return; var v=S.picks[d.id]&&S.picks[d.id][s.id]; if(v&&v!==s.def){ p[d.id]=p[d.id]||{}; p[d.id][s.id]=v; } }); });
-  var m={}; Object.keys(S.modes).forEach(function(k){ var d=DAYMAP[k]; if(d && S.modes[k]!==(d.defMode||'city')) m[k]=S.modes[k]; });
-  return {p:p, m:m, v:Object.keys(S.visited).filter(function(k){return S.visited[k];})};
+
+// Fetch changes (all=true: everything). Resolves true if the plan changed.
+function pull(all){
+  var from = (!all && since) ? new Date(new Date(since).getTime()-10000).toISOString() : null;
+  return rpc('korea_pull',{p_since:from}).then(function(rows){
+    var changed=false, next = all ? {} : Object.assign({}, KV);
+    (rows||[]).forEach(function(r){
+      if(!since || r.updated_at>since) since=r.updated_at;
+      if(r.value==null) delete next[r.key]; else next[r.key]=r.value;
+    });
+    changed = JSON.stringify(next)!==JSON.stringify(KV);
+    KV=next; lsSet(LS_CACHE, JSON.stringify(KV)); loadedOnce=true;
+    return changed;
+  });
 }
-function save(){ try{ localStorage.setItem(LS, JSON.stringify(compact())); }catch(e){} }
+
+function refreshFromServer(all){
+  if(!REMOTE) return;
+  pull(all).then(function(changed){
+    if(sync!=='saving' && sync!=='locked') sync='ok';
+    if(changed){ rebuild(); rerender(); } else syncBar();
+    if(hasKeys(pending) && sync!=='locked') flush();
+  }, function(e){ if(sync!=='locked') sync = e.notSetUp ? 'setup' : 'offline'; syncBar(); });
+}
+
+// Change one or more choices: {key: value | null}
+function kvSet(changes){
+  Object.keys(changes).forEach(function(k){ pending[k]=changes[k]; });
+  rebuild(); flush();
+}
+function flush(){
+  if(!REMOTE){ Object.keys(pending).forEach(function(k){ if(pending[k]==null) delete KV[k]; else KV[k]=pending[k]; }); pending={}; lsSet(LS_CACHE, JSON.stringify(KV)); return; }
+  if(flushing || !hasKeys(pending)) return;
+  var pass=lsGet(LS_PASS);
+  if(!pass){ sync='locked'; syncBar(); openPass(); return; }
+  inflight=pending; pending={}; flushing=true; sync='saving'; syncBar();
+  var batch=inflight;
+  rpc('korea_put',{p_pass:pass, p_changes:batch}).then(function(){
+    Object.keys(batch).forEach(function(k){ if(batch[k]==null) delete KV[k]; else KV[k]=batch[k]; });
+    inflight={}; flushing=false; sync='ok'; lsSet(LS_CACHE, JSON.stringify(KV)); syncBar();
+    if(hasKeys(pending)) flush();
+  }, function(e){
+    pending=Object.assign({}, batch, pending); inflight={}; flushing=false;
+    if(e.wrongPassword){ lsSet(LS_PASS,null); sync='locked'; openPass('That password didn’t work. Try again.'); }
+    else { sync = e.notSetUp ? 'setup' : 'offline'; toast('Couldn’t save yet. It will retry when you’re back online.'); }
+    syncBar();
+  });
+}
+function discardPending(){ pending={}; sync = loadedOnce ? 'ok' : (REMOTE ? 'offline' : 'local'); rebuild(); rerender(); }
+
+function setPick(dayId, slotId, optId){ var c={}; c['pick:'+dayId+':'+slotId]=optId; var d=DAYMAP[dayId]; if(d.swap && modeOf(d)!=='city') c['mode:'+dayId]='city'; kvSet(c); }
+function setMode(dayId, m){ var c={}; c['mode:'+dayId]=m; kvSet(c); }
+function setVisited(ids, on){ var c={}; ids.forEach(function(id){ c['visited:'+id]= on ? true : null; }); kvSet(c); }
 function pickOf(d,s){ return (S.picks[d.id]&&S.picks[d.id][s.id]) || s.def; }
 function modeOf(d){ return S.modes[d.id] || d.defMode || 'city'; }
-function setPick(dayId, slotId, optId){ S.picks[dayId]=S.picks[dayId]||{}; S.picks[dayId][slotId]=optId; save(); }
-function setMode(dayId, m){ S.modes[dayId]=m; save(); }
+
+(function init(){
+  try{ KV = JSON.parse(lsGet(LS_CACHE)||'{}') || {}; }catch(e){ KV={}; }
+  try{ var old=JSON.parse(lsGet(LS_OLD)||'null'); if(old && (hasKeys(old.p)||hasKeys(old.m)||(old.v&&old.v.length))) legacy=old; }catch(e){}
+  rebuild();
+})();
+function useLegacy(){
+  var c={}, l=legacy||{};
+  Object.keys(l.p||{}).forEach(function(d){ Object.keys(l.p[d]).forEach(function(sl){ c['pick:'+d+':'+sl]=l.p[d][sl]; }); });
+  Object.keys(l.m||{}).forEach(function(d){ c['mode:'+d]=l.m[d]; });
+  (l.v||[]).forEach(function(id){ c['visited:'+id]=true; });
+  legacy=null; lsSet(LS_OLD,null); kvSet(c); rerender();
+}
+
+/* ---------- sync bar + password box ---------- */
+function syncBar(){
+  var el=document.getElementById('syncbar'); if(!el) return;
+  var M={loading:['…','Loading the group plan'], ok:['●','Shared plan · your picks save for everyone'], saving:['●','Saving…'],
+    offline:['○','Offline · showing the last plan this device saw'], locked:['!','Not saved yet · enter the trip password to share your change'],
+    setup:['!','Shared saving isn’t switched on yet (run korea/setup.sql in Supabase)'], local:['○','Saving on this device only']};
+  var m=M[sync]||M.ok;
+  var h='<span class="sync-dot">'+m[0]+'</span><span>'+esc(m[1])+'</span>';
+  if(sync==='locked') h+='<button class="btn small" data-act="unlock">Enter password</button><button class="btn small" data-act="discard">Undo my change</button>';
+  if(legacy && loadedOnce && !hasKeys(KV) && sync!=='locked') h+='<span style="flex:1"></span><button class="btn small" data-act="uselegacy">Use the picks saved on this device</button><button class="btn small" data-act="droplegacy">No thanks</button>';
+  el.className='syncbar noprint s-'+sync; el.innerHTML=h;
+}
+var passEl=null;
+function openPass(msg){
+  if(!passEl){
+    passEl=document.createElement('div'); passEl.className='passbox';
+    passEl.innerHTML='<form class="card" autocomplete="on"><h3>Trip password</h3><p class="blurb">Everyone on the trip sees the same plan. Enter the trip password once on this device and your picks will save for the whole group.</p>'+
+      '<input type="password" name="password" autocomplete="current-password" placeholder="Trip password" required>'+
+      '<p class="passerr"></p><div class="actions"><button type="button" class="btn" data-pass="cancel">Not now</button><span style="flex:1"></span><button type="submit" class="btn primary">Save for everyone</button></div></form>';
+    document.body.appendChild(passEl);
+    passEl.querySelector('[data-pass="cancel"]').onclick=function(){ passEl.hidden=true; syncBar(); };
+    passEl.querySelector('form').onsubmit=function(e){
+      e.preventDefault(); var inp=passEl.querySelector('input'), err=passEl.querySelector('.passerr'), v=inp.value;
+      err.textContent='Checking…';
+      rpc('korea_check',{p_pass:v}).then(function(ok){
+        if(ok!==true){ err.textContent='That password didn’t work. Try again.'; inp.select(); return; }
+        lsSet(LS_PASS,v); passEl.hidden=true; inp.value=''; err.textContent=''; sync='ok'; flush(); syncBar();
+      }, function(x){ err.textContent = x.notSetUp ? 'Shared saving isn’t set up yet.' : 'Couldn’t connect. Check your internet.'; });
+    };
+  }
+  passEl.querySelector('.passerr').textContent=msg||'';
+  passEl.hidden=false; setTimeout(function(){ passEl.querySelector('input').focus(); },30);
+}
 function chosen(d){
   var m=modeOf(d);
   if(m!=='city') return [{slot:{id:'trip',label:'Day trip',time:'full day'}, o:O[m], id:m}];
@@ -1656,16 +1780,12 @@ function planText(){
   });
   return t;
 }
-function shareURL(){
-  var json=JSON.stringify(compact());
-  var b=btoa(json).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  return location.href.split('#')[0]+'#plan='+b;
-}
+function shareURL(){ return location.href.split('#')[0]; }
 function vPlan(){
   var h='';
   if(fromShare) h+='<div class="banner">You opened a shared plan. Any changes you make stay on your device until you share a new link. <button class="btn small" data-act="mine">Start from the default plan instead</button></div>';
   var all=[]; DAYS.forEach(function(d){ all=all.concat(chosen(d)); });
-  h+='<div class="sharebar noprint"><b style="margin-right:4px">Share with the group</b><button class="btn primary small" data-act="copylink">Copy link to this plan</button><button class="btn small" data-act="copytext">Copy as text</button><button class="btn small" data-act="print">Print / save PDF</button><span style="flex:1"></span>'+balance(all)+'</div>';
+  h+='<div class="sharebar noprint"><b style="margin-right:4px">Share with the group</b><button class="btn primary small" data-act="copylink">Copy link</button><button class="btn small" data-act="copytext">Copy as text</button><button class="btn small" data-act="print">Print / save PDF</button><span style="flex:1"></span>'+balance(all)+'</div>';
   if(ui.copyText) h+='<textarea class="copybox" readonly>'+esc(ui.copyText)+'</textarea>';
   h+='<div class="card" style="padding:4px 18px 8px">';
   DAYS.forEach(function(d){
@@ -1699,7 +1819,7 @@ function vTips(){
 var TABS=[['days','Days'],['map','Map'],['lib','All options'],['nye','NYE countdown'],['plan','Our plan'],['tips','Tips']];
 function render(){
   var y=window.scrollY;
-  var h='<nav class="tabs noprint"><div class="wrap">'+TABS.map(function(t){ return '<button class="'+(ui.tab===t[0]?'on':'')+'" data-act="tab" data-id="'+t[0]+'">'+t[1]+'</button>'; }).join('')+'</div></nav><main><div class="wrap">';
+  var h='<nav class="tabs noprint"><div class="wrap">'+TABS.map(function(t){ return '<button class="'+(ui.tab===t[0]?'on':'')+'" data-act="tab" data-id="'+t[0]+'">'+t[1]+'</button>'; }).join('')+'</div></nav><main><div class="wrap"><div id="syncbar"></div>';
   if(ui.tab==='days') h+=vDays();
   else if(ui.tab==='map') h+=vMap();
   else if(ui.tab==='lib') h+=vLib();
@@ -1708,8 +1828,15 @@ function render(){
   else h+=vTips();
   h+='</div></main>';
   app.innerHTML=h;
+  syncBar();
   if(ui.tab==='map'){ tileFails=0; tileOk=0; riverLayer=null; setTimeout(ensureMap,0); }
   window.scrollTo(0,y);
+}
+function refreshMapSide(){ var side=document.querySelector('.mapside'); if(side){ var keep=side.scrollTop; var tmp=document.createElement('div'); tmp.innerHTML=vMap(); var ns=tmp.querySelector('.mapside'); side.innerHTML=ns.innerHTML; side.scrollTop=keep; } }
+function rerender(){
+  if(ui.tab==='map' && map){ drawLayers(false); refreshMapSide(); syncBar(); return; }
+  var a=document.activeElement; if(a && a.tagName==='TEXTAREA') { syncBar(); return; }
+  render();
 }
 function toast(msg){ var t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(function(){ t.remove(); },2200); }
 function copy(txt, ok){
@@ -1724,8 +1851,8 @@ document.addEventListener('click',function(e){
   if(a==='day'){ ui.day=id; if(t.getAttribute('data-go')) ui.tab='days'; render(); if(t.getAttribute('data-go')) scrollTop(); return; }
   if(a==='prev'||a==='next'){ var i=DAYS.indexOf(DAYMAP[ui.day])+(a==='next'?1:-1); if(DAYS[i]){ ui.day=DAYS[i].id; render(); scrollTop(); } return; }
   if(a==='showmap'){ ui.tab='map'; ui.mapScope='day'; ui.mapDay=ui.day; render(); scrollTop(); return; }
-  if(a==='pick'){ setPick(t.getAttribute('data-day'), t.getAttribute('data-slot'), id); var dd=DAYMAP[t.getAttribute('data-day')]; if(dd.swap && modeOf(dd)!=='city') setMode(dd.id,'city');
-    if(ui.tab==='map'){ drawLayers(false); toast('Added to '+dd.date); var side=document.querySelector('.mapside'); if(side){ var keep=side.scrollTop; var tmp=document.createElement('div'); tmp.innerHTML=vMap(); var ns=tmp.querySelector('.mapside'); side.innerHTML=ns.innerHTML; side.scrollTop=keep; } map && map.closePopup(); return; }
+  if(a==='pick'){ setPick(t.getAttribute('data-day'), t.getAttribute('data-slot'), id); var dd=DAYMAP[t.getAttribute('data-day')];
+    if(ui.tab==='map'){ drawLayers(false); toast('Added to '+dd.date); refreshMapSide(); map && map.closePopup(); return; }
     if(ui.tab!=='days') toast('Added to '+dd.date); render(); return; }
   if(a==='mode'){ var dayId=t.getAttribute('data-day')||ui.day; setMode(dayId,id); if(ui.tab==='map'){ drawLayers(false); map&&map.closePopup(); toast(O[id]?O[id].area+' on '+DAYMAP[dayId].date:'Updated'); return; } if(ui.tab!=='days') toast((O[id]?O[id].area:'Seoul plan')+' on '+DAYMAP[dayId].date); render(); return; }
   if(a==='toggle'){ var k=t.getAttribute('data-key'); var wasCol=(k in ui.open)?!ui.open[k]:k.indexOf('lib-')===0; ui.open[k]=wasCol; render(); return; }
@@ -1734,19 +1861,28 @@ document.addEventListener('click',function(e){
   if(a==='view'){ map && map.fitBounds(VIEWS[id]); return; }
   if(a==='fly'){ map && map.flyTo([+t.getAttribute('data-lat'), +t.getAttribute('data-lng')], 15, {duration:.6}); return; }
   if(a==='libcity'){ ui.libCity=id; render(); return; }
-  if(a==='markclassic'){ var c=0; Object.keys(O).forEach(function(k){ if(O[k].classic){ S.visited[k]=true; c++; } }); save(); render(); toast(c+' classic Seoul spots marked'); return; }
-  if(a==='copylink'){ copy(shareURL(),'Link copied. Paste it in your group chat'); return; }
+  if(a==='markclassic'){ var cl=Object.keys(O).filter(function(k){ return O[k].classic; }); setVisited(cl,true); render(); toast(cl.length+' classic Seoul spots marked'); return; }
+  if(a==='unlock'){ openPass(); return; }
+  if(a==='discard'){ discardPending(); return; }
+  if(a==='uselegacy'){ useLegacy(); toast('Your saved picks are now the group plan'); return; }
+  if(a==='droplegacy'){ legacy=null; lsSet(LS_OLD,null); syncBar(); return; }
+  if(a==='copylink'){ copy(shareURL(),'Link copied. Everyone who opens it sees the same plan'); return; }
   if(a==='copytext'){ copy(planText(),'Plan copied as text'); return; }
   if(a==='print'){ window.print(); return; }
-  if(a==='mine'){ S={picks:{},modes:{},visited:{},hideVisited:false}; var bk=loadBaked(); if(bk) applyState(bk); fromShare=false; try{ history.replaceState(null,'',location.href.split('#')[0]); }catch(err){} save(); render(); return; }
-});
+  });
 document.addEventListener('change',function(e){
   var t=e.target; var a=t.getAttribute('data-act');
-  if(a==='visit'){ var id=t.getAttribute('data-id'); if(t.checked) S.visited[id]=true; else delete S.visited[id]; save(); render(); }
+  if(a==='visit'){ setVisited([t.getAttribute('data-id')], t.checked); render(); }
   if(a==='hidevisited'){ S.hideVisited=t.checked; render(); }
 });
 document.documentElement.classList.add('js');
 render();
+if(REMOTE){
+  refreshFromServer(true);
+  setInterval(function(){ if(!document.hidden && !flushing) refreshFromServer(false); }, POLL_MS);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) refreshFromServer(false); });
+  window.addEventListener('online', function(){ refreshFromServer(false); });
+}
 })();
 </script>
 </body>
