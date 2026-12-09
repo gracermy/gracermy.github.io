@@ -855,11 +855,19 @@ textarea.copybox{width:100%;height:180px;font:12.5px ui-monospace,Menlo,monospac
 .syncbar.s-locked,.syncbar.s-setup{color:#7a4b10}
 .syncbar.s-locked .sync-dot,.syncbar.s-setup .sync-dot{display:inline-flex;width:16px;height:16px;border-radius:50%;background:#e6a23c;color:#fff;align-items:center;justify-content:center;font-weight:700}
 @keyframes pulse{50%{opacity:.3}}
-.passbox{position:fixed;inset:0;z-index:3000;background:rgba(28,34,48,.45);display:flex;align-items:center;justify-content:center;padding:16px}
-.passbox[hidden]{display:none}
-.passbox form{width:100%;max-width:380px}
-.passbox input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:4px}
-.passbox .passerr{min-height:1.2em;margin:6px 0 0;font-size:13px;color:#a33}
+.lock{position:fixed;inset:0;z-index:5000;background:var(--paper);display:flex;align-items:center;justify-content:center;padding:16px}
+.lock[hidden]{display:none}
+html.is-locked body{overflow:hidden}
+.lock-box{width:100%;max-width:300px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.padlock{width:64px;height:72px;color:var(--ink);margin-bottom:8px}
+.padlock .shackle{transition:transform .35s ease;transform-origin:46px 32px}
+.lock.open .shackle{transform:translateY(-6px) rotate(25deg)}
+.lock.shake .padlock{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.lock input{width:100%;font:inherit;font-size:16px;text-align:center;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.lock .btn{width:100%;padding:10px 12px;font-size:15px}
+.lock-err{min-height:1.3em;margin:0;font-size:13px;color:#a33}
+@media (prefers-reduced-motion:reduce){.padlock .shackle{transition:none}.lock.shake .padlock{animation:none}}
 footer{color:var(--muted);font-size:12px;padding:20px 0 40px;border-top:1px solid var(--line)}
 
 @media (max-width:760px){
@@ -889,6 +897,19 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;border-top:1px soli
 </style>
 </head>
 <body>
+<div id="lock" class="lock">
+  <form class="lock-box" autocomplete="on">
+    <svg class="padlock" viewBox="0 0 64 72" aria-hidden="true">
+      <path class="shackle" d="M18 32V22a14 14 0 0 1 28 0v10" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+      <rect x="8" y="30" width="48" height="38" rx="9" fill="currentColor"/>
+      <circle cx="32" cy="46" r="5" fill="var(--paper)"/><rect x="29.5" y="48" width="5" height="10" rx="2.5" fill="var(--paper)"/>
+    </svg>
+    <input type="password" name="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required>
+    <button type="submit" class="btn primary">Unlock</button>
+    <p class="lock-err" role="alert"></p>
+  </form>
+</div>
+<script>try{ if(localStorage.getItem('kr-trip-pass')) document.getElementById('lock').hidden=true; else document.documentElement.classList.add('is-locked'); }catch(e){ document.documentElement.classList.add('is-locked'); }</script>
 
 <header class="top"><div class="wrap">
   <div class="kicker">Group trip planner · pick, swap, share</div>
@@ -1458,7 +1479,7 @@ function flush(){
     if(hasKeys(pending)) flush();
   }, function(e){
     pending=Object.assign({}, batch, pending); inflight={}; flushing=false;
-    if(e.wrongPassword){ lsSet(LS_PASS,null); sync='locked'; openPass('That password didn’t work. Try again.'); }
+    if(e.wrongPassword){ lsSet(LS_PASS,null); sync='locked'; showLock('Password changed. Enter the new one.'); }
     else { sync = e.notSetUp ? 'setup' : 'offline'; toast('Couldn’t save yet. It will retry when you’re back online.'); }
     syncBar();
   });
@@ -1487,36 +1508,39 @@ function useLegacy(){
 /* ---------- sync bar + password box ---------- */
 function syncBar(){
   var el=document.getElementById('syncbar'); if(!el) return;
-  var M={loading:['…','Loading the group plan'], ok:['●','Shared plan · your picks save for everyone'], saving:['●','Saving…'],
-    offline:['○','Offline · showing the last plan this device saw'], locked:['!','Not saved yet · enter the trip password to share your change'],
+  var M={loading:['…','Loading the group plan'], ok:['●','Shared plan. Changes save for everyone'], saving:['●','Saving…'],
+    offline:['○','Offline. Showing the last plan this device saw'], locked:['!','Not saved yet. Unlock to save'],
     setup:['!','Shared saving isn’t switched on yet (run korea/setup.sql in Supabase)'], local:['○','Saving on this device only']};
   var m=M[sync]||M.ok;
   var h='<span class="sync-dot">'+m[0]+'</span><span>'+esc(m[1])+'</span>';
-  if(sync==='locked') h+='<button class="btn small" data-act="unlock">Enter password</button><button class="btn small" data-act="discard">Undo my change</button>';
+  if(sync==='locked') h+='<button class="btn small" data-act="unlock">Unlock</button><button class="btn small" data-act="discard">Undo my change</button>';
   if(legacy && loadedOnce && !hasKeys(KV) && sync!=='locked') h+='<span style="flex:1"></span><button class="btn small" data-act="uselegacy">Use the picks saved on this device</button><button class="btn small" data-act="droplegacy">No thanks</button>';
   el.className='syncbar noprint s-'+sync; el.innerHTML=h;
 }
-var passEl=null;
-function openPass(msg){
-  if(!passEl){
-    passEl=document.createElement('div'); passEl.className='passbox';
-    passEl.innerHTML='<form class="card" autocomplete="on"><h3>Trip password</h3><p class="blurb">Everyone on the trip sees the same plan. Enter the trip password once on this device and your picks will save for the whole group.</p>'+
-      '<input type="password" name="password" autocomplete="current-password" placeholder="Trip password" required>'+
-      '<p class="passerr"></p><div class="actions"><button type="button" class="btn" data-pass="cancel">Not now</button><span style="flex:1"></span><button type="submit" class="btn primary">Save for everyone</button></div></form>';
-    document.body.appendChild(passEl);
-    passEl.querySelector('[data-pass="cancel"]').onclick=function(){ passEl.hidden=true; syncBar(); };
-    passEl.querySelector('form').onsubmit=function(e){
-      e.preventDefault(); var inp=passEl.querySelector('input'), err=passEl.querySelector('.passerr'), v=inp.value;
-      err.textContent='Checking…';
-      rpc('korea_check',{p_pass:v}).then(function(ok){
-        if(ok!==true){ err.textContent='That password didn’t work. Try again.'; inp.select(); return; }
-        lsSet(LS_PASS,v); passEl.hidden=true; inp.value=''; err.textContent=''; sync='ok'; flush(); syncBar();
-      }, function(x){ err.textContent = x.notSetUp ? 'Shared saving isn’t set up yet.' : 'Couldn’t connect. Check your internet.'; });
-    };
-  }
-  passEl.querySelector('.passerr').textContent=msg||'';
-  passEl.hidden=false; setTimeout(function(){ passEl.querySelector('input').focus(); },30);
+var lockEl=document.getElementById('lock');
+function showLock(msg){
+  if(!lockEl) return;
+  lockEl.classList.remove('open'); lockEl.hidden=false; document.documentElement.classList.add('is-locked');
+  lockEl.querySelector('.lock-err').textContent=msg||'';
+  setTimeout(function(){ lockEl.querySelector('input').focus(); },30);
 }
+function openPass(msg){ showLock(msg); }
+if(lockEl){
+  if(!REMOTE){ lockEl.hidden=true; document.documentElement.classList.remove('is-locked'); }
+  else if(!lockEl.hidden) setTimeout(function(){ lockEl.querySelector('input').focus(); },30);
+  lockEl.querySelector('form').onsubmit=function(e){
+    e.preventDefault();
+    var inp=lockEl.querySelector('input'), err=lockEl.querySelector('.lock-err'), v=inp.value;
+    err.textContent='';
+    rpc('korea_check',{p_pass:v}).then(function(ok){
+      if(ok!==true){ err.textContent='Wrong password'; lockEl.classList.remove('shake'); void lockEl.offsetWidth; lockEl.classList.add('shake'); inp.select(); return; }
+      lsSet(LS_PASS,v); inp.value=''; lockEl.classList.add('open');
+      setTimeout(function(){ lockEl.hidden=true; document.documentElement.classList.remove('is-locked'); },400);
+      if(sync==='locked') sync='ok'; flush(); syncBar();
+    }, function(x){ err.textContent = x.notSetUp ? 'Not set up yet' : 'Can\u2019t connect. Check your internet.'; });
+  };
+}
+
 function chosen(d){
   var m=modeOf(d);
   if(m!=='city') return [{slot:{id:'trip',label:'Day trip',time:'full day'}, o:O[m], id:m}];
