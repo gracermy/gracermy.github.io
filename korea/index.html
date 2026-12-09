@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Busan → Seoul · Winter trip planner</title>
-<meta name="description" content="Our Busan and Seoul trip, 25 Dec 2026 – 3 Jan 2027: day-by-day plan, options, map and NYE countdown.">
+<title>Busan to Seoul trip planner</title>
+<meta name="description" content="Our Busan and Seoul trip plan, 25 Dec 2026 to 3 Jan 2027.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600.css">
 <style>/* required styles */
 
@@ -772,10 +772,10 @@ main{padding:18px 0 60px}
 .collapsed .cols,.collapsed .tip{display:none}
 .more{background:none;border:0;padding:0;font-size:12.5px;color:var(--muted);text-decoration:underline;font-weight:600}
 
-.tripcard .plan{margin:10px 0 0;padding:0;list-style:none;border-left:2px solid var(--line);margin-left:6px}
-.tripcard .plan li{padding:3px 0 3px 14px;position:relative;font-size:13.5px}
-.tripcard .plan li:before{content:'';position:absolute;left:-6px;top:10px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--trip)}
-.tripcard .plan b{display:inline-block;min-width:46px;font-variant-numeric:tabular-nums}
+.plan{margin:10px 0 0;padding:0;list-style:none;border-left:2px solid var(--line);margin-left:6px}
+.plan li{padding:3px 0 3px 14px;position:relative;font-size:13.5px}
+.plan li:before{content:'';position:absolute;left:-6px;top:10px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--trip)}
+.plan b{display:inline-block;min-width:46px;font-variant-numeric:tabular-nums}
 .getting{font-size:13.5px;margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--soft)}
 
 .balance{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
@@ -894,6 +894,26 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;border-top:1px soli
   body{background:#fff}
   .planday{break-inside:avoid}
 }
+
+/* v3 additions */
+.muted{color:var(--muted)}
+.sidehead{margin:14px 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.kindlist{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:12.5px}
+.kindlist span{display:flex;align-items:center;gap:6px}
+.card.mini{display:flex;flex-direction:column}
+.card.mini .usebtns{margin-top:auto;padding-top:8px;align-items:center}
+.card.mini .usebtns .muted{font-size:12px;font-weight:600}
+.eatline{font-size:13px;color:#5b4718;margin:0 0 4px}
+.planday li .eat{display:block;font-size:12.5px;color:var(--muted)}
+.checks{margin:0;padding-left:18px;font-size:14px}
+.checks li{margin-bottom:4px}
+.slot .when span{display:block}
+.plan li b{margin-right:8px}
+.plan b{min-width:52px}
+.card .area{gap:10px}
+.dayhead .kicker{margin-bottom:2px}
+.daynav .btn{min-width:42px}
+.plancard{padding:4px 18px 8px}
 </style>
 </head>
 <body>
@@ -912,41 +932,41 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;border-top:1px soli
 <script>try{ if(localStorage.getItem('kr-trip-pass')) document.getElementById('lock').hidden=true; else document.documentElement.classList.add('is-locked'); }catch(e){ document.documentElement.classList.add('is-locked'); }</script>
 
 <header class="top"><div class="wrap">
-  <div class="kicker">Group trip planner · pick, swap, share</div>
+  <div class="kicker">Our winter trip</div>
   <h1 class="title">Busan <span class="arrow">→</span> Seoul</h1>
-  <p class="subline">Winter trip · 25 Dec 2026 – 3 Jan 2027 · 3 of us in Busan, 4 in Seoul</p>
+  <p class="subline">25 Dec 2026 to 3 Jan 2027. 3 of us in Busan, 4 in Seoul.</p>
   <div class="tickets">
     <div class="ticket" style="--c:var(--seoul)">
       <div class="t-top"><span>Flight</span><span>Fri 25 Dec</span></div>
       <div class="t-route">HKG<span>✈</span>PUS</div>
       <div class="t-time">02:55 → 07:10</div>
-      <div class="t-note">HKG T2 → Gimhae Intl</div>
+      <div class="t-note">HKG T2 to Gimhae</div>
     </div>
     <div class="ticket" style="--c:var(--busan)">
       <div class="t-top"><span>KTX</span><span>Sun 27 Dec</span></div>
       <div class="t-route">Busan<span>🚄</span>Seoul</div>
-      <div class="t-time">Pick a time on Day 3 · ≈2h40</div>
-      <div class="t-note">Busan Stn → Seoul Stn</div>
+      <div class="t-time">About 2h40</div>
+      <div class="t-note">Pick a train on Day 3</div>
     </div>
     <div class="ticket" style="--c:var(--nye)">
       <div class="t-top"><span>Flight</span><span>Sun 3 Jan</span></div>
       <div class="t-route">ICN<span>✈</span>HKG</div>
       <div class="t-time">02:25 → 05:30</div>
-      <div class="t-note">Incheon T1 → HKG T1 · leave Seoul the night of Sat 2 Jan</div>
+      <div class="t-note">Incheon T1, leave Seoul Sat night</div>
     </div>
   </div>
   <div class="chips-row">
-    <span class="chip"><i class="dot" style="--c:var(--busan)"></i>🛏 Yeongmu Parade Hotel · Haeundae · 25–27 Dec</span>
-    <span class="chip"><i class="dot" style="--c:var(--seoul)"></i>🛏 Airbnb · Itaewon · 27 Dec – 2 Jan</span>
-    <span class="chip">🎆 NYE: Lotte World Tower fireworks</span>
+    <span class="chip"><i class="dot" style="--c:var(--busan)"></i>Haeundae hotel, 25 to 27 Dec</span>
+    <span class="chip"><i class="dot" style="--c:var(--seoul)"></i>Itaewon Airbnb, 27 Dec to 2 Jan</span>
+    <span class="chip"><i class="dot" style="--c:var(--nye)"></i>NYE at Lotte World Tower</span>
   </div>
 </div></header>
 <div id="app"></div>
 <noscript><div class="wrap" style="padding:20px 18px 40px">
-<p class="note">This page is interactive. Open it in Safari or Chrome to pick options and see the map. Here's the suggested plan:</p>
-<div class="planday" style="--c:#333"><div class="pd"><span>Fri</span><b>25</b></div><div><h3>Land in Busan · Christmas by the sea</h3><ul style="padding-left:18px;margin:0"><li><i>Arrive:</i> Land at Gimhae 07:10. A taxi to the hotel takes about 40–50 min, and with 3 of you splitting it, it's easier than the limousine bus. Check-in isn't until 16:00 (Fri), so drop your bags at the front desk.</li><li><b>Morning:</b> Haeundae breakfast &amp; beach stroll <span style="color:#777">(Haeundae)</span></li><li><b>Afternoon:</b> Blueline Park: Sky Capsule &amp; Cheongsapo <span style="color:#777">(Haeundae → Cheongsapo)</span></li><li><i>Check in:</i> Check in at 16:00 and take a nap. You'll want it.</li><li><b>Christmas night:</b> Haeundae Light Festival + market dinner <span style="color:#777">(Haeundae)</span></li></ul></div></div><div class="planday" style="--c:#333"><div class="pd"><span>Sat</span><b>26</b></div><div><h3>Old Busan by day · drone show by night</h3><ul style="padding-left:18px;margin:0"><li><b>Morning:</b> Gamcheon Culture Village <span style="color:#777">(Saha-gu)</span></li><li><b>Lunch &amp; market:</b> Nampo: Jagalchi, BIFF Square &amp; Gukje Market <span style="color:#777">(Nampo-dong)</span></li><li><b>Afternoon:</b> Huinnyeoul Village &amp; Yeongdo cafés <span style="color:#777">(Yeongdo)</span></li><li><b>Evening:</b> Gwangalli: drone show + Millak lights <span style="color:#777">(Gwangalli / Millak)</span></li></ul></div></div><div class="planday" style="--c:#333"><div class="pd"><span>Sun</span><b>27</b></div><div><h3>KTX to Seoul · the 4th person joins</h3><ul style="padding-left:18px;margin:0"><li><b>Morning:</b> Slow morning, check out 11:00 <span style="color:#777">(Haeundae)</span></li><li><b>KTX:</b> Lunch at Busan Station, KTX ~13:30 <span style="color:#777">(Busan Station)</span></li><li><b>First night in Seoul:</b> Itaewon dinner (walk from the Airbnb) <span style="color:#777">(Itaewon)</span></li></ul></div></div><div class="planday" style="--c:#333"><div class="pd"><span>Mon</span><b>28</b></div><div><h3>Seongsu day</h3><ul style="padding-left:18px;margin:0"><li><b>Late morning:</b> Seoul Forest &amp; Seongsu café start <span style="color:#777">(Seongsu)</span></li><li><b>Afternoon:</b> Seongsu pop-ups &amp; flagships (Yeonmujang-gil) <span style="color:#777">(Seongsu)</span></li><li><b>Evening:</b> Common Ground &amp; Jayang lamb-skewer street <span style="color:#777">(Konkuk Univ.)</span></li></ul></div></div><div class="planday" style="--c:#333"><div class="pd"><span>Tue</span><b>29</b></div><div><h3>Day trip out of Seoul</h3><ul style="padding-left:18px;margin:0"><li><b>Day trip:</b> Gapyeong: Nami Island + Garden of Morning Calm lights</li></ul></div></div><div class="planday" style="--c:#333"><div class="pd"><span>Wed</span><b>30</b></div><div><h3>Old Seoul, new corners · winter lights</h3><ul style="padding-left:18px;margin:0"><li><b>Morning:</b> Changdeokgung &amp; the Secret Garden <span style="color:#777">(Jongno)</span></li><li><b>Lunch:</b> Gwangjang Market food crawl <span style="color:#777">(Jongno 5-ga)</span></li><li><b>Afternoon:</b> Ikseon-dong hanok alleys <span style="color:#777">(Ikseon-dong)</span></li><li><b>Evening:</b> Gwanghwamun lights, market &amp; lanterns <span style="color:#777">(Gwanghwamun / Cheonggyecheon)</span></li></ul></div></div><div class="planday" style="--c:#333"><div class="pd"><span>Thu</span><b>31</b></div><div><h3>New Year's Eve · Lotte World Tower fireworks</h3><ul style="padding-left:18px;margin:0"><li><b>Late morning:</b> Hannam-dong brunch &amp; shops <span style="color:#777">(Hannam-dong)</span></li><li><b>Afternoon &amp; dinner:</b> Jamsil: Lotte World Mall, Seokchon Lake &amp; Songridan-gil <span style="color:#777">(Jamsil)</span></li><li><b>Countdown:</b> Jamsil Hangang Park: Han River + tower <span style="color:#777">(Jamsil Hangang Park)</span></li><li><i>Getting home:</i> Last year Seoul ran subways and buses until about 02:00 on NYE. The 2026 plan isn't announced yet. Walk a station or two away from the crowd (e.g. Jamsilsaenae / Songpa) before boarding. Jamsil → Itaewon is about 40 min (Line 2 → Line 6). Taxis are nearly impossible right after midnight.</li></ul></div></div><div class="planday" style="--c:#333"><div class="pd"><span>Fri</span><b>1</b></div><div><h3>New Year's Day · recover &amp; wander</h3><ul style="padding-left:18px;margin:0"><li><b>Morning:</b> Sleep in + tteokguk brunch <span style="color:#777">(Itaewon / Hannam)</span></li><li><b>Afternoon:</b> Dragon Hill Spa (jjimjilbang) <span style="color:#777">(Yongsan)</span></li><li><b>Evening:</b> Haebangchon dinner &amp; Namsan night views <span style="color:#777">(Haebangchon)</span></li></ul></div></div><div class="planday" style="--c:#333"><div class="pd"><span>Sat</span><b>2</b></div><div><h3>Last day · fly out after midnight</h3><ul style="padding-left:18px;margin:0"><li><i>Check out:</i> Check out (confirm the time with the host), then ask whether they can hold bags, or use lockers / a luggage service at the station on your way out (Hongik Univ. or Seoul Station).</li><li><b>Last day:</b> Mangwon Market, Yeonnam &amp; Hongdae <span style="color:#777">(Mangwon / Yeonnam / Hongdae)</span></li><li><b>To the airport:</b> AREX from Hongik Univ. (all-stop) <span style="color:#777">(Hongik Univ. Stn)</span></li></ul></div></div>
+<p class="note">Open this page in Safari or Chrome to pick options and see the map. Suggested plan:</p>
+<div class="planday" style="--c:#333"><div class="pd"><span>Fri</span><b>25</b></div><div><h3>Christmas by the sea</h3><ul style="padding-left:18px;margin:0"><li>Arrive: Taxi from Gimhae to the hotel, about 45 min. Leave bags at the desk.</li><li><b>Morning:</b> Haeundae breakfast and beach walk</li><li><b>Afternoon:</b> Sky Capsule and Cheongsapo</li><li>Check in: Check in and nap.</li><li><b>Evening:</b> Haeundae Light Festival</li></ul></div></div><div class="planday" style="--c:#333"><div class="pd"><span>Sat</span><b>26</b></div><div><h3>Old Busan and the drone show</h3><ul style="padding-left:18px;margin:0"><li><b>Morning:</b> Gamcheon Culture Village</li><li><b>Lunch:</b> Jagalchi, BIFF Square and Gukje Market</li><li><b>Afternoon:</b> Huinnyeoul Village and Yeongdo cafés</li><li><b>Evening:</b> Gwangalli drone show</li></ul></div></div><div class="planday" style="--c:#333"><div class="pd"><span>Sun</span><b>27</b></div><div><h3>KTX to Seoul</h3><ul style="padding-left:18px;margin:0"><li><b>Morning:</b> Slow morning and check-out</li><li><b>Train:</b> Lunch by the station, KTX around 13:30</li><li><b>Dinner:</b> Itaewon dinner</li></ul></div></div><div class="planday" style="--c:#333"><div class="pd"><span>Mon</span><b>28</b></div><div><h3>Seongsu day</h3><ul style="padding-left:18px;margin:0"><li><b>Morning:</b> Seoul Forest and café start</li><li><b>Afternoon:</b> Seongsu pop-ups and flagships</li><li><b>Evening:</b> Common Ground and lamb skewers</li></ul></div></div><div class="planday" style="--c:#333"><div class="pd"><span>Tue</span><b>29</b></div><div><h3>Day trip</h3><ul style="padding-left:18px;margin:0"><li><b>Day trip:</b> Pocheon ice festival, quarry lake and lights</li></ul></div></div><div class="planday" style="--c:#333"><div class="pd"><span>Wed</span><b>30</b></div><div><h3>Old Seoul and winter lights</h3><ul style="padding-left:18px;margin:0"><li><b>Morning:</b> Changdeokgung Secret Garden</li><li><b>Lunch:</b> Gwangjang Market</li><li><b>Afternoon:</b> Ikseon-dong hanok alleys</li><li><b>Evening:</b> Winter lights walk</li></ul></div></div><div class="planday" style="--c:#333"><div class="pd"><span>Thu</span><b>31</b></div><div><h3>New Year's Eve</h3><ul style="padding-left:18px;margin:0"><li><b>Morning:</b> Hannam-dong brunch and shops</li><li><b>Afternoon:</b> Lotte World Mall and Seokchon Lake</li><li><b>Countdown:</b> Jamsil Hangang Park</li><li>Home: Walk a station or two away from the crowd first. Jamsil to Itaewon is about 40 min by subway.</li></ul></div></div><div class="planday" style="--c:#333"><div class="pd"><span>Fri</span><b>1</b></div><div><h3>New Year's Day</h3><ul style="padding-left:18px;margin:0"><li><b>Morning:</b> Sleep in and tteokguk brunch</li><li><b>Afternoon:</b> Dragon Hill Spa</li><li><b>Evening:</b> Haebangchon rooftops</li></ul></div></div><div class="planday" style="--c:#333"><div class="pd"><span>Sat</span><b>2</b></div><div><h3>Last day</h3><ul style="padding-left:18px;margin:0"><li>Check out: Check out and take your bags. Each option below has its own bag plan.</li><li><b>Day:</b> Mangwon Market, Yeonnam and Hongdae</li><li><b>To airport:</b> AREX from Hongdae</li></ul></div></div>
 </div></noscript>
-<footer><div class="wrap">Event dates and times checked on 8 Dec 2026 from Seoul City, Busan City, Songpa-gu and news reports. Programmes (especially NYE and subway hours) are confirmed late in December, so re-check the week before. Map data © OpenStreetMap contributors, © CARTO.</div></footer>
+<footer><div class="wrap">Event details checked 9 Dec 2026. NYE times and late subway hours are confirmed in late December. Map data © OpenStreetMap, © CARTO.</div></footer>
 <script id="baked-plan" type="application/json">null</script>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
@@ -956,435 +976,442 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;border-top:1px soli
 //# sourceMappingURL=leaflet.js.map</script>
 <script>/* ============ TRIP DATA ============ */
 var TRIP = {
-  title: 'Busan → Seoul',
-  sub: 'Winter trip · 25 Dec 2026 – 3 Jan 2027',
   legs: [
-    {k:'fly', code:'Flight', from:'HKG', to:'PUS', when:'Fri 25 Dec', dep:'02:55', arr:'07:10', note:'HKG T2 → Gimhae Intl'},
-    {k:'rail', code:'KTX', from:'Busan', to:'Seoul', when:'Sun 27 Dec', dep:'flexible', arr:'≈2h40', note:'Busan Stn → Seoul Stn'},
-    {k:'fly', code:'Flight', from:'ICN', to:'HKG', when:'Sun 3 Jan', dep:'02:25', arr:'05:30', note:'Incheon T1 → HKG T1 · leave Seoul the night of Sat 2 Jan'}
+    {k:'fly', code:'Flight', from:'HKG', to:'PUS', when:'Fri 25 Dec', time:'02:55 → 07:10', note:'HKG T2 to Gimhae'},
+    {k:'rail', code:'KTX', from:'Busan', to:'Seoul', when:'Sun 27 Dec', time:'About 2h40', note:'Pick a train on Day 3'},
+    {k:'fly', code:'Flight', from:'ICN', to:'HKG', when:'Sun 3 Jan', time:'02:25 → 05:30', note:'Incheon T1, leave Seoul Sat night'}
   ],
   bases: {
-    hotel: {name:'Yeongmu Parade Hotel', ko:'해운대 영무파라드호텔', addr:'Haeundae', lat:35.1597, lng:129.1636, note:'Check-in 16:00 on Fri–Sun, check-out 11:00. Right behind the Paradise Hotel, 1 min to the beach.'},
-    airbnb: {name:'Airbnb, Itaewon', ko:'이태원', addr:'Itaewon, Yongsan-gu', lat:37.5345, lng:126.9944, note:'Itaewon Stn (Line 6) is a short walk; Yongsan Stn (KTX / ITX / Line 1) is about 10 min by taxi.'}
+    hotel: {name:'Yeongmu Parade Hotel', short:'Haeundae hotel', addr:'Haeundae, Busan', lat:35.1597, lng:129.1636, note:'Check-in 16:00, check-out 11:00. One minute to the beach.'},
+    airbnb: {name:'Itaewon Airbnb', short:'Itaewon Airbnb', addr:'Itaewon, Yongsan-gu, Seoul', lat:37.5345, lng:126.9944, note:'Itaewon Stn (Line 6) nearby. Yongsan Stn is 10 min by taxi.'}
   }
 };
 
 /* kind: landmark | shop | cafe | food | activity | event | rest | transit | daytrip | nye
-   mix:  sights | leisure | both
-   fresh: good pick for people who've done Seoul once · classic: likely visited on a first trip */
+   mix:  sights | leisure | both */
 var O = {
 
 /* ---------------- BUSAN ---------------- */
-'b-haeundae-am': {city:'busan', area:'Haeundae', name:'Haeundae breakfast & beach stroll', ko:'해운대시장', kind:'food', mix:'leisure', lat:35.1626, lng:129.1609, time:'2–3h',
-  blurb:'An easy first morning after the red-eye: hot soup, a slow walk on the sand, done.',
-  do:['Walk Haeundae Beach and Gunam-ro (the light sculptures are up for the festival)','Browse Haeundae Traditional Market','Grab coffee with a sea view along the beachfront'],
-  eat:['Geumsu Bokguk — puffer-fish soup, the classic Busan hangover breakfast','Dwaeji gukbap (pork rice soup) — Busan\'s signature dish','Market eomuk (fish cakes) & tteokbokki']},
-'b-spaland': {city:'busan', area:'Centum City', name:'Spaland Centum (hot-spring spa)', ko:'센텀 스파랜드', kind:'rest', mix:'leisure', lat:35.1689, lng:129.1295, time:'2–4h',
-  blurb:'A hot-spring spa inside Shinsegae Centum City. Natural spring water, many baths and themed sauna rooms. The best fix after a red-eye.',
-  do:['Soak in the hot-spring baths, then nap in the sauna rooms','Try baked eggs & sikhye (rice punch), the jjimjilbang classics','Browse Shinsegae Centum City afterwards; it holds the Guinness record as the world\'s largest department store'],
-  eat:['Shinsegae food hall (basement)','Sikhye & maekbanseok eggs inside the spa'],
-  tip:'Adults ₩26,000 (Shinsegae site). Tattoo rules and towel sets are explained at the counter.'},
-'b-blueline': {city:'busan', area:'Haeundae → Cheongsapo', name:'Blueline Park: Sky Capsule & Cheongsapo', ko:'해운대블루라인파크 미포정거장', kind:'activity', mix:'sights', lat:35.1589, lng:129.1716, time:'3h', fresh:true,
-  blurb:'Ride a tiny private capsule along an old coastal rail line, 7–10 m above the sea, from Mipo to Cheongsapo.',
-  do:['Sky Capsule Mipo → Cheongsapo (one way; 3-seat capsule ₩55,000 for the group)','Cheongsapo Daritdol Skywalk: glass floor over the sea','Optional: Beach Train on to Songjeong (₩8,000–16,000 pp)'],
-  eat:['Jogae-gui (grilled shellfish) at the Cheongsapo tents','Sea-view cafés in Cheongsapo'],
-  tip:'Book capsule time slots ahead on bluelinepark.com. Full refund only up to 3 days before. Mipo is a 5-min walk from the hotel.'},
-'b-yonggungsa': {city:'busan', area:'Gijang / Osiria', name:'Haedong Yonggungsa & Osiria', ko:'해동용궁사', kind:'landmark', mix:'both', lat:35.1884, lng:129.2233, time:'3–4h', fresh:true,
-  blurb:'A temple built right on the rocks over the sea, plus outlet shopping and the luge nearby.',
-  do:['Haedong Yonggungsa seaside temple','Lotte Premium Outlets Dongbusan (Osiria)','Skyline Luge Busan, or Lotte World Adventure Busan if you want rides'],
-  eat:['Outlet food court','Gijang anchovy / seafood restaurants'],
-  tip:'About 20 min by taxi from the hotel. The temple gets crowded on holidays, and 25 Dec is a public holiday in Korea.'},
-'b-dongbaek': {city:'busan', area:'Haeundae (west end)', name:'Dongbaek Island & The Bay 101', ko:'동백섬', kind:'landmark', mix:'both', lat:35.1557, lng:129.1520, time:'2h',
-  blurb:'A coastal boardwalk loop at the far end of the beach, then the Marine City skyline over the water.',
-  do:['Dongbaek Island coastal walk & Nurimaru APEC House','The Bay 101: skyline photos (best at dusk)','Marine City waterfront'],
-  eat:['Haemok: eel rice bowls (hitsumabushi). Queues are long, so join the waitlist early','Fish & chips at The Bay 101']},
-'b-haeundae-lights': {city:'busan', area:'Haeundae', name:'Haeundae Light Festival + market dinner', ko:'해운대 구남로', kind:'event', mix:'both', lat:35.1612, lng:129.1600, time:'evening',
-  blurb:'The 13th Haeundae Light Festival, "Deep Dive Haeundae": ocean-themed light art along Gunam-ro and the beach. Walkable from the hotel.',
-  do:['Light festival on Gunam-ro & the beach (28 Nov – 10 Jan, free)','Night walk on the beach','Haeundae market snacks'],
-  eat:['Haeundae Somunnan Amso Galbi: a long-running Korean beef galbi house','Geumsu Bokguk (if you skipped it at breakfast)','Goraesa / Samjin eomuk shops'],
-  tip:'Christmas night is busy, so book or eat early.'},
-'b-xmasvillage': {city:'busan', area:'Centum City', name:'Christmas Village Busan (last night)', ko:'크리스마스 빌리지 부산 영화의전당', kind:'event', mix:'both', lat:35.1711, lng:129.1271, time:'evening',
-  blurb:'A ticketed "Santa village" on the Busan Cinema Center plaza: giant tree, bell tower, fake snow, Santa parade, choir and food stalls. 25 Dec is its final day.',
-  do:['Tree & bell-tower square, snow show, Santa parade','Christmas market stalls & busking','Combine with Shinsegae Centum next door'],
-  eat:['Festival food stalls','Shinsegae Centum restaurants'],
-  tip:'Paid entry, buy online. Christmas hours 11:00–22:00. About 15 min by taxi from the hotel.'},
-'b-gwangbok-lights': {city:'busan', area:'Nampo-dong', name:'Gwangbok-ro Winter Light Tree Festival', ko:'광복로 겨울빛 트리축제', kind:'event', mix:'both', lat:35.0991, lng:129.0322, time:'evening',
-  blurb:'Busan\'s classic downtown Christmas street: a giant tree and light tunnels along Gwangbok-ro.',
-  do:['Lights on 17:30–22:30 (4 Dec – 31 Jan, free)','Gwangbok-ro shopping street','BIFF Square street food'],
-  eat:['Ssiat hotteok at BIFF Square','18-beon Wandang: wonton soup'],
-  tip:'About 50–60 min from Haeundae. It\'s easiest on Day 2, when you\'re already in Nampo.'},
-'b-gamcheon': {city:'busan', area:'Saha-gu', name:'Gamcheon Culture Village', ko:'감천문화마을', kind:'landmark', mix:'sights', lat:35.0975, lng:129.0106, time:'2h',
-  blurb:'Pastel houses stacked up a hillside, full of murals and art alleys. Busan\'s most famous view.',
-  do:['Little Prince statue lookout','Stamp-map walk through the art alleys','Rooftop cafés over the village'],
-  eat:['Small cafés and snack stands on the main lane'],
-  tip:'Go early, before the tour buses. Take a taxi from Haeundae (~40 min), then walk downhill and take a short taxi on to Nampo.'},
-'b-huinnyeoul': {city:'busan', area:'Yeongdo', name:'Huinnyeoul Village & Yeongdo cafés', ko:'흰여울문화마을', kind:'landmark', mix:'both', lat:35.0782, lng:129.0447, time:'2–3h', fresh:true,
-  blurb:'A white-walled cliffside village over the sea, then Yeongdo\'s giant harbour-view cafés.',
-  do:['Huinnyeoul coastal path & tunnel photo spot','P.ARK, a huge harbour-view roastery café, or Momos Coffee Yeongdo','Samjin Eomuk flagship (fish cakes made like a bakery)'],
-  eat:['Momos Coffee: Busan\'s best-known specialty roaster','Samjin Eomuk croquettes'],
-  tip:'15 min by taxi from Nampo.'},
+'b-haeundae-am': {city:'busan', area:'Haeundae', name:'Haeundae breakfast and beach walk', ko:'해운대시장', kind:'food', mix:'leisure', lat:35.1626, lng:129.1609, time:'2h',
+  blurb:'Hot soup and a slow beach walk after the red-eye.',
+  do:['Haeundae Beach and Gunam-ro','Haeundae Market'],
+  eat:['Geumsu Bokguk (puffer-fish soup)','Dwaeji gukbap (pork rice soup)','Market fish cakes']},
+'b-spaland': {city:'busan', area:'Centum City', name:'Spaland hot-spring spa', ko:'센텀 스파랜드', kind:'rest', mix:'leisure', lat:35.1689, lng:129.1295, time:'3h',
+  blurb:'Hot-spring baths and sauna rooms inside Shinsegae Centum City.',
+  do:['Soak, then nap in the sauna rooms','Shinsegae, the world\'s largest department store'],
+  eat:['Baked eggs and sikhye','Shinsegae food hall'],
+  tip:'₩26,000 per adult.'},
+'b-blueline': {city:'busan', area:'Mipo to Cheongsapo', name:'Sky Capsule and Cheongsapo', ko:'해운대블루라인파크 미포정거장', kind:'activity', mix:'sights', lat:35.1589, lng:129.1716, time:'3h',
+  blurb:'A private mini capsule along the sea cliffs, 5 min walk from the hotel.',
+  do:['Sky Capsule, Mipo to Cheongsapo','Cheongsapo glass skywalk'],
+  eat:['Grilled shellfish in Cheongsapo','Sea-view cafés'],
+  tip:'₩55,000 per 3-seat capsule. Book on bluelinepark.com.'},
+'b-yonggungsa': {city:'busan', area:'Gijang', name:'Haedong Yonggungsa and Osiria', ko:'해동용궁사', kind:'landmark', mix:'both', lat:35.1884, lng:129.2233, time:'3h',
+  blurb:'A temple on the sea rocks, plus outlet shopping next door.',
+  do:['Haedong Yonggungsa temple','Lotte Premium Outlets','Skyline Luge'],
+  eat:['Outlet food court'],
+  tip:'20 min by taxi. Busy on the 25th (public holiday).'},
+'b-dongbaek': {city:'busan', area:'Haeundae west', name:'Dongbaek Island and The Bay 101', ko:'동백섬', kind:'landmark', mix:'both', lat:35.1557, lng:129.1520, time:'2h',
+  blurb:'A coastal boardwalk loop, then skyline views over the water.',
+  do:['Dongbaek Island walk','The Bay 101 at dusk'],
+  eat:['Haemok eel rice bowls (join the waitlist early)','Fish and chips at The Bay 101']},
+'b-haeundae-lights': {city:'busan', area:'Haeundae', name:'Haeundae Light Festival', ko:'해운대 구남로', kind:'event', mix:'both', lat:35.1612, lng:129.1600, time:'Evening',
+  blurb:'Ocean-themed light art on Gunam-ro and the beach. Walk from the hotel.',
+  do:['Light festival, free, to 10 Jan','Night beach walk'],
+  eat:['Haeundae Somunnan Amso Galbi (beef galbi)','Market street food'],
+  tip:'Christmas night is busy. Book or eat early.'},
+'b-xmasvillage': {city:'busan', area:'Centum City', name:'Christmas Village Busan', ko:'크리스마스 빌리지 부산 영화의전당', kind:'event', mix:'both', lat:35.1711, lng:129.1271, time:'Evening',
+  blurb:'A ticketed Santa village at Busan Cinema Center. The 25th is its last day.',
+  do:['Giant tree, snow show, Santa parade','Christmas market stalls'],
+  eat:['Festival stalls','Shinsegae Centum restaurants'],
+  tip:'Buy tickets online. Open 11:00 to 22:00.'},
+'b-gwangbok-lights': {city:'busan', area:'Nampo', name:'Gwangbok-ro Christmas tree street', ko:'광복로 겨울빛 트리축제', kind:'event', mix:'both', lat:35.0991, lng:129.0322, time:'Dusk',
+  blurb:'Busan\'s classic Christmas street with a giant tree and light tunnels.',
+  do:['Lights nightly, free','Gwangbok-ro shopping'],
+  eat:['Ssiat hotteok at BIFF Square']},
+'b-gamcheon': {city:'busan', area:'Saha', name:'Gamcheon Culture Village', ko:'감천문화마을', kind:'landmark', mix:'sights', lat:35.0975, lng:129.0106, time:'2h',
+  blurb:'Pastel houses stacked up a hill. Busan\'s most famous view.',
+  do:['Little Prince lookout','Art alleys and rooftop cafés'],
+  eat:['Small cafés on the main lane'],
+  tip:'Go early. Taxi from Haeundae about 40 min.'},
+'b-huinnyeoul': {city:'busan', area:'Yeongdo', name:'Huinnyeoul Village and Yeongdo cafés', ko:'흰여울문화마을', kind:'landmark', mix:'both', lat:35.0782, lng:129.0447, time:'2h',
+  blurb:'A white cliffside village over the sea, then big harbour-view cafés.',
+  do:['Coastal path and tunnel photo spot','P.ARK café or Momos Coffee'],
+  eat:['Momos Coffee','Samjin Eomuk fish cakes']},
 'b-taejongdae': {city:'busan', area:'Yeongdo', name:'Taejongdae cliffs', ko:'태종대', kind:'landmark', mix:'sights', lat:35.0533, lng:129.0870, time:'2h',
-  blurb:'Wild coastal cliffs and a lighthouse at the tip of Yeongdo, reached by the little Danubi train.',
-  do:['Danubi train loop','Yeongdo Lighthouse & observatory'],
-  eat:['Seafood tents by the shore'],
-  tip:'Windy and cold in December. Pair it with Huinnyeoul.'},
-'b-nampo': {city:'busan', area:'Nampo-dong', name:'Nampo: Jagalchi, BIFF Square & Gukje Market', ko:'자갈치시장', kind:'food', mix:'both', lat:35.0967, lng:129.0306, time:'3h',
-  blurb:'Old downtown Busan: the giant fish market, the street-food square and endless market alleys.',
-  do:['Jagalchi Market: pick seafood downstairs, eat it upstairs','BIFF Square & Gukje Market alleys','Gwangbok-ro shopping street; Busan Tower in Yongdusan Park'],
-  eat:['Halmae Gaya Milmyeon: Busan\'s cold wheat noodles','Ssiat hotteok (seed-filled pancakes) at BIFF Square','18-beon Wandang (wonton)','Lee Jae-mo Pizza (famous, queues)']},
-'b-seomyeon': {city:'busan', area:'Seomyeon / Jeonpo', name:'Jeonpo Café Street & Seomyeon shopping', ko:'전포카페거리', kind:'cafe', mix:'leisure', lat:35.1557, lng:129.0640, time:'3h',
-  blurb:'Busan\'s café and shopping district: indie cafés, vintage shops and a big underground mall.',
-  do:['Jeonpo café-hopping & small design shops','Seomyeon underground shopping arcade','Lotte Department Store Busan main branch'],
-  eat:['Seomyeon dwaeji gukbap alley','Dessert cafés on Jeonpo-daero'],
-  tip:'Seomyeon lights are up until 14 Feb.'},
-'b-songdo': {city:'busan', area:'Seo-gu', name:'Songdo sea cable car & skywalk', ko:'송도해상케이블카', kind:'activity', mix:'sights', lat:35.0762, lng:129.0168, time:'1.5h',
-  blurb:'A glass-floor cable car straight over the sea, plus a curving skywalk.',
-  do:['Busan Air Cruise (try a crystal cabin)','Songdo Cloud Trail / Yonggung suspension bridge'],
-  eat:['Seafood restaurants along Songdo beach']},
-'b-gwangalli': {city:'busan', area:'Gwangalli / Millak', name:'Gwangalli: drone show + Millak lights', ko:'광안리해수욕장', kind:'event', mix:'both', lat:35.1532, lng:129.1186, time:'evening', fresh:true,
-  blurb:'Sat 26 Dec is drone-show night: 1,000+ drones over Gwangan Bridge, themed "Santa & Friends: Mission Complete!".',
-  do:['Gwangalli M Drone Light Show, 19:00 & 21:00 (≈12 min, free, anywhere on the beach)','Millak Luce Festa light displays at Millak Waterside Park (to 10 Jan)','Gwangan Bridge night views from beach cafés'],
-  eat:['Millak raw-fish centre (hoe)','Millac The Market: food hall with bridge views','Subyeon Choego Dwaeji Gukbap'],
-  tip:'Shows can be cancelled for wind or rain; check gwangallimdrone.co.kr on the day. 15 min by taxi back to the hotel.'},
-'b-slow': {city:'busan', area:'Haeundae', name:'Slow morning, check out 11:00', ko:'해운대해수욕장', kind:'rest', mix:'leisure', lat:35.1587, lng:129.1604, time:'2h',
-  blurb:'Pack, one last beach walk, buy fish cakes for the train.',
-  do:['Beach walk or Dongbaek Island loop','Leave bags at the front desk if you\'re heading out first'],
-  eat:['Dwaeji gukbap brunch','Goraesa / Samjin eomuk to take on the train']},
-'b-centum': {city:'busan', area:'Centum City', name:'Shinsegae Centum City shopping', ko:'신세계백화점 센텀시티점', kind:'shop', mix:'leisure', lat:35.1690, lng:129.1292, time:'2–3h',
-  blurb:'A whole morning\'s shopping in one building, and it\'s on the way to Busan Station.',
-  do:['Shinsegae Centum City (luxury to K-beauty)','Spaland, if you skipped it on Day 1'],
+  blurb:'Wild sea cliffs and a lighthouse, reached by a little train.',
+  do:['Danubi train loop','Yeongdo Lighthouse'],
+  eat:['Seafood tents by the shore']},
+'b-songdo': {city:'busan', area:'Songdo', name:'Songdo sea cable car', ko:'송도해상케이블카', kind:'activity', mix:'sights', lat:35.0762, lng:129.0168, time:'1.5h',
+  blurb:'A glass-floor cable car straight over the sea.',
+  do:['Busan Air Cruise','Cloud skywalk'],
+  eat:['Seafood on Songdo beach']},
+'b-nampo': {city:'busan', area:'Nampo', name:'Jagalchi, BIFF Square and Gukje Market', ko:'자갈치시장', kind:'food', mix:'both', lat:35.0967, lng:129.0306, time:'3h',
+  blurb:'Old downtown Busan: fish market, street food and market alleys.',
+  do:['Jagalchi fish market','Gukje Market alleys','Busan Tower'],
+  eat:['Halmae Gaya Milmyeon (cold noodles)','Ssiat hotteok','Lee Jae-mo Pizza']},
+'b-seomyeon': {city:'busan', area:'Jeonpo', name:'Jeonpo cafés and Seomyeon shopping', ko:'전포카페거리', kind:'cafe', mix:'leisure', lat:35.1557, lng:129.0640, time:'3h',
+  blurb:'Busan\'s café street and its big shopping district.',
+  do:['Jeonpo café hopping','Seomyeon underground mall'],
+  eat:['Dwaeji gukbap alley','Dessert cafés']},
+'b-gwangalli': {city:'busan', area:'Gwangalli', name:'Gwangalli drone show', ko:'광안리해수욕장', kind:'event', mix:'both', lat:35.1532, lng:129.1186, time:'Evening',
+  blurb:'1,000+ drones over Gwangan Bridge. Christmas theme on Sat 26 Dec.',
+  do:['Shows at 19:00 and 21:00, free','Millak light displays'],
+  eat:['Millak raw-fish centre','Millac The Market food hall'],
+  tip:'Cancelled if windy. Check gwangallimdrone.co.kr.'},
+'b-slow': {city:'busan', area:'Haeundae', name:'Slow morning and check-out', ko:'해운대해수욕장', kind:'rest', mix:'leisure', lat:35.1587, lng:129.1604, time:'2h',
+  blurb:'Pack, one last beach walk, fish cakes for the train.',
+  do:['Beach walk','Check out at 11:00'],
+  eat:['Gukbap brunch','Fish cakes to go']},
+'b-centum': {city:'busan', area:'Centum City', name:'Shinsegae Centum shopping', ko:'신세계백화점 센텀시티점', kind:'shop', mix:'leisure', lat:35.1690, lng:129.1292, time:'2h',
+  blurb:'A morning\'s shopping in one building, on the way to the station.',
+  do:['Shinsegae Centum City'],
   eat:['Basement food hall']},
 
 /* KTX choices */
-'ktx-early': {city:'busan', area:'Busan Station', name:'KTX around 11:00–12:00', ko:'부산역', kind:'transit', mix:'leisure', lat:35.1151, lng:129.0422, time:'≈2h40',
-  blurb:'Leave the hotel by ~10:00 and reach Seoul mid-afternoon with time to settle in.',
-  do:['Haeundae → Busan Station: taxi 35–45 min, or subway Line 2 → Seomyeon → Line 1 (~50 min)','Arrive Seoul Station ~14:00–15:00','Seoul Stn → Itaewon: taxi ~15 min (easiest with bags)'],
-  eat:['Train dosirak (lunch box) from the station']},
-'ktx-mid': {city:'busan', area:'Busan Station', name:'Lunch at Busan Station, KTX ~13:30', ko:'부산역', kind:'transit', mix:'leisure', lat:35.1151, lng:129.0422, time:'≈2h40',
-  blurb:'Check out at 11:00, have a proper Busan lunch by the station, and arrive in Seoul ~16:30.',
-  do:['Check out at 11:00, then taxi to Busan Station','Lunch across from the station (Chinatown / Choryang)','Arrive Seoul ~16:00–16:30, Airbnb by ~17:00'],
-  eat:['Bonjeon Dwaeji Gukbap: a famous pork-soup spot by the station','Choryang Milmyeon: cold noodles','Sinbalwon: dumplings in Busan Chinatown'],
-  tip:'Book on Korail (letskorail.com). Weekend afternoon trains in holiday week sell out.'},
-'ktx-late': {city:'busan', area:'Busan Station', name:'Make a day of it, KTX ~16:00', ko:'부산역', kind:'transit', mix:'leisure', lat:35.1151, lng:129.0422, time:'≈2h40',
-  blurb:'Spend most of the day in Busan (Centum or Spaland) and arrive in Seoul for a late dinner.',
-  do:['Morning in Centum / Spaland with bags stored in lockers','KTX ~16:00, arrive Seoul ~18:45','Late dinner near the Airbnb'],
-  eat:['Dinner in Itaewon on arrival']},
+'ktx-early': {city:'busan', area:'Busan Station', name:'KTX around 11:00', ko:'부산역', kind:'transit', mix:'leisure', lat:35.1151, lng:129.0422, time:'2h40',
+  blurb:'Arrive in Seoul mid-afternoon.',
+  do:['Taxi to Busan Station, 40 min','Seoul Station to Itaewon by taxi, 15 min'],
+  eat:['Lunch box on the train']},
+'ktx-mid': {city:'busan', area:'Busan Station', name:'Lunch by the station, KTX around 13:30', ko:'부산역', kind:'transit', mix:'leisure', lat:35.1151, lng:129.0422, time:'2h40',
+  blurb:'Check out at 11:00, Busan lunch, arrive Seoul around 16:30.',
+  do:['Taxi to Busan Station, 40 min','Seoul Station to Itaewon by taxi, 15 min'],
+  eat:['Bonjeon Dwaeji Gukbap','Choryang Milmyeon','Sinbalwon dumplings'],
+  tip:'Book now on letskorail.com. Holiday trains sell out.'},
+'ktx-late': {city:'busan', area:'Busan Station', name:'KTX around 16:00', ko:'부산역', kind:'transit', mix:'leisure', lat:35.1151, lng:129.0422, time:'2h40',
+  blurb:'Most of the day in Busan, arrive Seoul for a late dinner.',
+  do:['Store bags in station lockers','Arrive Seoul around 18:45'],
+  eat:['Dinner in Itaewon']},
 
 /* ---------------- SEOUL ---------------- */
-'s-hbc': {city:'seoul', area:'Haebangchon', name:'Haebangchon dinner & Namsan night views', ko:'해방촌', kind:'food', mix:'both', lat:37.5436, lng:126.9871, time:'evening', fresh:true,
-  blurb:'The hillside neighbourhood right above Itaewon: rooftop bars, small restaurants and views of N Seoul Tower.',
-  do:['Rooftop bars & cafés on Sinheung-ro','Sinheung Market\'s renovated arcade','Taxi up to N Seoul Tower if the group wants night views'],
-  eat:['Small bistros and wine bars on Sinheung-ro','Late-night tteokbokki & fried chicken'],
-  tip:'10 min by taxi from the Airbnb; steep streets.'},
-'s-itaewon': {city:'seoul', area:'Itaewon', name:'Itaewon dinner (walk from the Airbnb)', ko:'이태원', kind:'food', mix:'leisure', lat:37.5346, lng:126.9946, time:'evening',
-  blurb:'Zero travel on arrival night: Korean BBQ or global food a few minutes from your door.',
-  do:['Itaewon-ro food alleys','Gyeongnidan-gil cafés & bars (Noksapyeong side)'],
-  eat:['Korean BBQ or samgyeopsal','Global food: Mexican, Middle Eastern, burgers'],
-  tip:'Perfect if the KTX runs late.'},
-'s-mongtan': {city:'seoul', area:'Samgakji', name:'Mongtan BBQ (Samgakji)', ko:'몽탄', kind:'food', mix:'leisure', lat:37.5353, lng:126.9733, time:'evening', fresh:true,
-  blurb:'One of Seoul\'s most famous BBQ spots: straw-smoked beef short rib, cooked over a fire.',
-  do:['Join the waitlist early in the day, then come back'],
-  eat:['Straw-smoked beef short rib','Onion fried rice'],
-  tip:'Waits can be hours. 5 min by taxi from the Airbnb.'},
-'s-hannam': {city:'seoul', area:'Hannam-dong', name:'Hannam-dong brunch & shops', ko:'한남동', kind:'shop', mix:'leisure', lat:37.5370, lng:127.0012, time:'3h', fresh:true,
-  blurb:'Seoul\'s design-y, grown-up shopping street, just one stop east of Itaewon.',
-  do:['Concept stores & Korean designer labels on Daesagwan-ro','Leeum Museum of Art (check holiday hours)','Gallery cafés'],
-  eat:['Bada Sikdang: "Johnson-tang" budae jjigae, a Hannam classic','Brunch & bakery cafés'],
-  tip:'Walk or a 5-min taxi from the Airbnb.'},
-'s-seoulforest': {city:'seoul', area:'Seongsu', name:'Seoul Forest & Seongsu café start', ko:'서울숲', kind:'cafe', mix:'leisure', lat:37.5444, lng:127.0374, time:'2h', fresh:true,
-  blurb:'Start Seongsu slowly: a walk in Seoul Forest, then the factory-turned-café scene.',
-  do:['Seoul Forest Park loop','Onion Seongsu: a bakery café in a converted factory','Daelim Changgo: a warehouse café & gallery'],
-  eat:['Pandoro & bakery at Onion','Brunch cafés on Seoul Forest-gil'],
-  tip:'From Itaewon: taxi ~20 min, or subway ~35 min.'},
-'s-seongsu': {city:'seoul', area:'Seongsu', name:'Seongsu pop-ups & flagships (Yeonmujang-gil)', ko:'성수동 연무장길', kind:'shop', mix:'leisure', lat:37.5432, lng:127.0560, time:'3–4h', fresh:true,
-  blurb:'Seoul\'s pop-up capital. Brands open new stores almost weekly in the old shoe factories here.',
-  do:['Pop-ups change weekly. December lists include a Chanel holiday pop-up (to 31 Dec), the Olive Young Awards pop-up (to 28 Dec) and SEED VAULT 26 (to 24 Jan)','Dior Seongsu, Musinsa, Tamburins and Point of View (stationery)','Seongsu handmade shoe street'],
-  eat:['Somunnan Seongsu Gamjatang: pork-bone stew, a local favourite','Dessert & bakery cafés along Yeonmujang-gil'],
-  tip:'Check the weekly Seongsu pop-up list (wepick / popga) the week before; some need online reservations.'},
-'s-kondae': {city:'seoul', area:'Konkuk Univ.', name:'Common Ground & Jayang lamb-skewer street', ko:'자양동 양꼬치거리', kind:'food', mix:'leisure', lat:37.5383, lng:127.0682, time:'evening', fresh:true,
-  blurb:'One stop from Seongsu: a container-box mall and a whole street of lamb-skewer restaurants.',
-  do:['Common Ground: a container shopping mall','Konkuk Univ. student streets'],
-  eat:['Yangkkochi (lamb skewers) & Chinese-Korean dishes on Jayang-dong\'s skewer street','Mala tang / hot pot'],
-  tip:'Kondae Ipgu Stn, Lines 2 & 7.'},
-'s-sauna': {city:'seoul', area:'Ttukseom', name:'Hangang Night Sauna (Ttukseom)', ko:'뚝섬한강공원', kind:'activity', mix:'both', lat:37.5296, lng:127.0699, time:'evening', fresh:true,
-  blurb:'Something genuinely new: an outdoor Finnish-style sauna under Cheongdam Bridge, part of the 2026 Seoul Winter Festival.',
-  do:['Sessions 24–31 Dec, 16:00–22:00 (six a day, up to 70 people each)','Han River views from the sauna','Han River ramyeon from the riverside convenience store afterwards'],
-  eat:['Instant ramyeon cooked at the riverside convenience stores','Fried chicken delivered to the park'],
-  tip:'Registration opens 10 Dec and runs to 30 Dec. Bring your own swimwear.'},
-'s-changdeok': {city:'seoul', area:'Jongno', name:'Changdeokgung & the Secret Garden', ko:'창덕궁', kind:'landmark', mix:'sights', lat:37.5794, lng:126.9910, time:'2.5h', fresh:true,
-  blurb:'If you only did Gyeongbokgung last time, this is the prettier palace, and its Secret Garden (Huwon) is tour-only.',
-  do:['Changdeokgung palace grounds','Huwon (Secret Garden) guided tour, book ahead','Walk on to Ikseon-dong (10 min)'],
-  eat:['Cafés along Donhwamun-ro'],
-  tip:'Closed Mondays. Book the Huwon tour on the palace site.'},
-'s-gyeongbok': {city:'seoul', area:'Jongno', name:'Gyeongbokgung in hanbok', ko:'경복궁', kind:'landmark', mix:'sights', lat:37.5796, lng:126.9770, time:'2.5h', classic:true,
-  blurb:'The classic: rent hanbok and you get in free. Good for photos, though you may have done it last trip.',
-  do:['Changing of the guard at Gwanghwamun','Hanbok rental nearby','National Folk Museum (inside)'],
-  eat:['Tosokchon Samgyetang (ginseng chicken soup), a famous spot nearby'],
+'s-itaewon': {city:'seoul', area:'Itaewon', name:'Itaewon dinner', ko:'이태원', kind:'food', mix:'leisure', lat:37.5346, lng:126.9946, time:'Evening',
+  blurb:'Zero travel on arrival night, a few minutes from the Airbnb.',
+  do:['Itaewon food alleys','Gyeongnidan-gil bars'],
+  eat:['Korean BBQ','Global food']},
+'s-hbc': {city:'seoul', area:'Haebangchon', name:'Haebangchon rooftops', ko:'해방촌', kind:'food', mix:'both', lat:37.5436, lng:126.9871, time:'Evening',
+  blurb:'The hillside above Itaewon with rooftop bars and tower views.',
+  do:['Rooftop bars on Sinheung-ro','N Seoul Tower lit up'],
+  eat:['Small bistros and wine bars']},
+'s-mongtan': {city:'seoul', area:'Samgakji', name:'Mongtan BBQ', ko:'몽탄', kind:'food', mix:'leisure', lat:37.5353, lng:126.9733, time:'Evening',
+  blurb:'Famous straw-smoked beef short rib, 5 min from the Airbnb.',
+  do:['Join the waitlist early, come back later'],
+  eat:['Smoked short rib','Onion fried rice'],
+  tip:'Waits can be hours.'},
+'s-hannam': {city:'seoul', area:'Hannam', name:'Hannam-dong brunch and shops', ko:'한남동', kind:'shop', mix:'leisure', lat:37.5370, lng:127.0012, time:'2h',
+  blurb:'Seoul\'s designer shopping street, next to Itaewon.',
+  do:['Korean designer and concept stores','Leeum Museum'],
+  eat:['Bada Sikdang budae jjigae','Brunch cafés']},
+'s-seoulforest': {city:'seoul', area:'Seongsu', name:'Seoul Forest and café start', ko:'서울숲', kind:'cafe', mix:'leisure', lat:37.5444, lng:127.0374, time:'2h',
+  blurb:'A park walk, then factory-turned cafés.',
+  do:['Seoul Forest loop','Onion Seongsu','Daelim Changgo'],
+  eat:['Onion pandoro and pastries']},
+'s-seongsu': {city:'seoul', area:'Seongsu', name:'Seongsu pop-ups and flagships', ko:'성수동 연무장길', kind:'shop', mix:'leisure', lat:37.5432, lng:127.0560, time:'4h',
+  blurb:'Seoul\'s pop-up capital in old shoe factories.',
+  do:['Weekly pop-ups on Yeonmujang-gil','Dior, Musinsa, Tamburins, Point of View'],
+  eat:['Somunnan Seongsu Gamjatang','Bakery cafés'],
+  tip:'Check the week\'s pop-up list. Some need booking.'},
+'s-kondae': {city:'seoul', area:'Konkuk Univ', name:'Common Ground and lamb skewers', ko:'자양동 양꼬치거리', kind:'food', mix:'leisure', lat:37.5383, lng:127.0682, time:'Evening',
+  blurb:'Container mall and a whole street of lamb-skewer spots.',
+  do:['Common Ground container mall'],
+  eat:['Lamb skewers on Jayang-dong street','Mala hot pot']},
+'s-sauna': {city:'seoul', area:'Ttukseom', name:'Han River night sauna', ko:'뚝섬한강공원', kind:'activity', mix:'both', lat:37.5296, lng:127.0699, time:'Evening',
+  blurb:'Outdoor sauna under Cheongdam Bridge, part of the Winter Festival.',
+  do:['Sessions 24 to 31 Dec, 16:00 to 22:00','Han River ramyeon after'],
+  eat:['Convenience-store ramyeon by the river'],
+  tip:'Register by 30 Dec. Bring swimwear.'},
+'s-changdeok': {city:'seoul', area:'Jongno', name:'Changdeokgung Secret Garden', ko:'창덕궁', kind:'landmark', mix:'sights', lat:37.5794, lng:126.9910, time:'2.5h',
+  blurb:'The prettier palace, with a tour-only hidden garden.',
+  do:['Palace grounds','Secret Garden guided tour'],
+  eat:['Cafés on Donhwamun-ro'],
+  tip:'Book the garden tour ahead. Closed Mondays.'},
+'s-seochon': {city:'seoul', area:'Seochon', name:'Seochon and Tongin Market', ko:'통인시장', kind:'food', mix:'both', lat:37.5809, lng:126.9700, time:'2.5h',
+  blurb:'The quiet, artsy hanok area west of Gyeongbokgung.',
+  do:['Coin lunch tray at Tongin Market','Indie bookshops and galleries'],
+  eat:['Oil tteokbokki','Tosokchon Samgyetang']},
+'s-gyeongbok': {city:'seoul', area:'Jongno', name:'Gyeongbokgung in hanbok', ko:'경복궁', kind:'landmark', mix:'sights', lat:37.5796, lng:126.9770, time:'2.5h',
+  blurb:'The classic palace. Free entry in hanbok.',
+  do:['Guard ceremony','Hanbok rental'],
+  eat:['Tosokchon Samgyetang'],
   tip:'Closed Tuesdays.'},
-'s-seochon': {city:'seoul', area:'Seochon', name:'Seochon & Tongin Market', ko:'통인시장', kind:'food', mix:'both', lat:37.5809, lng:126.9700, time:'2.5h', fresh:true,
-  blurb:'The quieter, artsy hanok neighbourhood west of Gyeongbokgung.',
-  do:['Tongin Market "dosirak café": buy coins and fill a lunch tray from the stalls','Indie bookshops & galleries','Suseongdong Valley walk (Inwangsan)'],
-  eat:['Gireum tteokbokki (oil-fried rice cakes) at Tongin Market','Tosokchon Samgyetang']},
-'s-bukchon': {city:'seoul', area:'Bukchon / Samcheong', name:'Bukchon & Samcheong-dong', ko:'북촌한옥마을', kind:'landmark', mix:'both', lat:37.5826, lng:126.9836, time:'2h', classic:true,
-  blurb:'The famous hanok hillside, plus Samcheong-dong\'s cafés and boutiques.',
-  do:['Bukchon hanok lanes (quiet hours apply, so keep voices down)','Samcheong-dong boutiques','Anguk: London Bagel Museum (long queue)'],
-  eat:['London Bagel Museum Anguk','Hanok cafés on Gyedong-gil']},
-'s-ikseon': {city:'seoul', area:'Ikseon-dong', name:'Ikseon-dong hanok alleys', ko:'익선동', kind:'cafe', mix:'leisure', lat:37.5743, lng:126.9897, time:'1.5h', fresh:true,
-  blurb:'Tiny hanok alleys turned into cafés, dessert shops and small restaurants.',
-  do:['Hanok café-hop','Photo-booth & vintage shops'],
-  eat:['Hanok dessert cafés','Retro Korean pubs (pojangmacha style)']},
-'s-gwangjang': {city:'seoul', area:'Jongno 5-ga', name:'Gwangjang Market food crawl', ko:'광장시장', kind:'food', mix:'leisure', lat:37.5701, lng:126.9996, time:'1.5h',
-  blurb:'Seoul\'s great food market: sit at a stall and eat your way down the aisles.',
-  do:['Food alley stalls','Vintage clothing floor upstairs'],
-  eat:['Bindaetteok (mung-bean pancakes) at Sunhee-ne','Yukhoe (beef tartare) at Buchon Yukhoe','Kalguksu & mayak gimbap'],
-  tip:'Walkable from Ikseon-dong and DDP.'},
-'s-euljiro': {city:'seoul', area:'Euljiro', name:'Euljiro "Hipjiro" bars & cafés', ko:'을지로3가', kind:'food', mix:'leisure', lat:37.5662, lng:126.9910, time:'evening', fresh:true,
-  blurb:'Old printing-shop alleys hiding bars and cafés behind unmarked doors.',
-  do:['Hunt for hidden bars & cafés','Nogari Alley: beer and dried pollack at plastic tables'],
-  eat:['Woo Lae Oak: classic Pyongyang naengmyeon & bulgogi','Nogari (dried pollack) & draft beer']},
-'s-ddp': {city:'seoul', area:'Dongdaemun', name:'DDP & Dongdaemun (Seoul Light DDP)', ko:'동대문디자인플라자', kind:'event', mix:'both', lat:37.5665, lng:127.0092, time:'2h',
-  blurb:'Zaha Hadid\'s building becomes a giant screen: the main media-facade show runs 17–31 Dec, 18:00–22:00.',
-  do:['Seoul Light DDP facade show','Dongdaemun late-night fashion malls','SeoulCon at DDP (29 Dec – 1 Jan)'],
-  eat:['Jinokhwa Halmae Dakhanmari: whole-chicken hot pot in Dongdaemun']},
-'s-gwanghwamun': {city:'seoul', area:'Gwanghwamun / Cheonggyecheon', name:'Gwanghwamun lights, market & lanterns', ko:'광화문광장', kind:'event', mix:'both', lat:37.5720, lng:126.9769, time:'evening', fresh:true,
-  blurb:'The heart of the 2026 Seoul Winter Festival. Make it one evening walk from Gwanghwamun down the stream to City Hall.',
-  do:['Seoul Light Gwanghwamun media facade (11 Dec – 10 Jan)','Gwanghwamun Christmas Market (17:30–22:00 Sun–Thu)','Seoul Lantern Festival on Cheonggyecheon (18:00–23:00)','Seoul Plaza ice rink (₩1,000 incl. skates)'],
-  eat:['Market food stalls','Myeongdong Kyoja: kalguksu, a 10-min walk','Hadongwan: gomtang (beef bone soup)']},
-'s-myeongdong': {city:'seoul', area:'Myeongdong', name:'Myeongdong shopping & street food', ko:'명동', kind:'shop', mix:'leisure', lat:37.5636, lng:126.9850, time:'2–3h', classic:true,
-  blurb:'K-beauty central and an evening street-food strip. Probably done last time, but handy for last-day shopping.',
-  do:['K-beauty flagships, Olive Young','Shinsegae main store & its Christmas facade','Street-food stalls (evening)'],
-  eat:['Myeongdong Kyoja: kalguksu','Street skewers, egg bread, tornado potatoes']},
-'s-jamsil': {city:'seoul', area:'Jamsil', name:'Jamsil: Lotte World Mall, Seokchon Lake & Songridan-gil', ko:'석촌호수', kind:'shop', mix:'leisure', lat:37.5113, lng:127.1040, time:'afternoon',
-  blurb:'Spend NYE afternoon right where the countdown happens, so there\'s no cross-city trek at night.',
-  do:['Lotte World Mall shopping & aquarium','Seokchon Lake walk around the tower','Songridan-gil café street','Seoul Sky observatory (check NYE hours)'],
-  eat:['Songridan-gil restaurants: eat early (by 19:00) or book','Lotte World Mall food court'],
-  tip:'Restaurants fill up on 31 Dec. Book dinner or eat early, then get to your spot by ~22:30.'},
-'s-lotteworld': {city:'seoul', area:'Jamsil', name:'Lotte World Adventure (NYE party)', ko:'롯데월드 어드벤처', kind:'activity', mix:'sights', lat:37.5111, lng:127.0981, time:'afternoon–night',
-  blurb:'The big indoor theme park stays open late on 31 Dec with a countdown party, right next to the tower.',
-  do:['Indoor rides & Magic Island','Late-night countdown event'],
+'s-bukchon': {city:'seoul', area:'Bukchon', name:'Bukchon and Samcheong-dong', ko:'북촌한옥마을', kind:'landmark', mix:'both', lat:37.5826, lng:126.9836, time:'2h',
+  blurb:'The famous hanok hillside and boutique streets.',
+  do:['Hanok lanes','Samcheong-dong boutiques'],
+  eat:['London Bagel Museum','Hanok cafés']},
+'s-ikseon': {city:'seoul', area:'Ikseon-dong', name:'Ikseon-dong hanok alleys', ko:'익선동', kind:'cafe', mix:'leisure', lat:37.5743, lng:126.9897, time:'1.5h',
+  blurb:'Tiny hanok alleys full of cafés and dessert shops.',
+  do:['Hanok café hopping','Vintage and photo-booth shops'],
+  eat:['Hanok dessert cafés']},
+'s-gwangjang': {city:'seoul', area:'Jongno 5-ga', name:'Gwangjang Market', ko:'광장시장', kind:'food', mix:'leisure', lat:37.5701, lng:126.9996, time:'1.5h',
+  blurb:'Seoul\'s great food market. Eat your way down the aisles.',
+  do:['Food alley stalls','Vintage floor upstairs'],
+  eat:['Mung-bean pancakes','Yukhoe (beef tartare)','Mayak gimbap']},
+'s-euljiro': {city:'seoul', area:'Euljiro', name:'Euljiro hidden bars', ko:'을지로3가', kind:'food', mix:'leisure', lat:37.5662, lng:126.9910, time:'Evening',
+  blurb:'Old printing alleys hiding bars and cafés.',
+  do:['Hidden bars and cafés','Nogari beer alley'],
+  eat:['Woo Lae Oak naengmyeon','Beer and dried pollack']},
+'s-ddp': {city:'seoul', area:'Dongdaemun', name:'DDP light show', ko:'동대문디자인플라자', kind:'event', mix:'both', lat:37.5665, lng:127.0092, time:'2h',
+  blurb:'Media facade show on the DDP building, 17 to 31 Dec.',
+  do:['Seoul Light DDP, 18:00 to 22:00','Dongdaemun fashion malls'],
+  eat:['Dakhanmari (chicken hot pot)']},
+'s-gwanghwamun': {city:'seoul', area:'Gwanghwamun', name:'Winter lights walk', ko:'광화문광장', kind:'event', mix:'both', lat:37.5720, lng:126.9769, time:'Evening',
+  blurb:'Gwanghwamun to City Hall, all lit up for the Winter Festival.',
+  do:['Gwanghwamun media facade and Christmas market','Cheonggyecheon lanterns','Seoul Plaza ice rink, ₩1,000'],
+  eat:['Market stalls','Myeongdong Kyoja kalguksu']},
+'s-myeongdong': {city:'seoul', area:'Myeongdong', name:'Myeongdong shopping', ko:'명동', kind:'shop', mix:'leisure', lat:37.5636, lng:126.9850, time:'2h',
+  blurb:'K-beauty central with evening street food.',
+  do:['K-beauty flagships','Shinsegae Christmas facade'],
+  eat:['Myeongdong Kyoja','Street snacks']},
+'s-jamsil': {city:'seoul', area:'Jamsil', name:'Lotte World Mall and Seokchon Lake', ko:'석촌호수', kind:'shop', mix:'leisure', lat:37.5113, lng:127.1040, time:'Afternoon',
+  blurb:'Spend the afternoon next to the fireworks, no night trek.',
+  do:['Lotte World Mall','Seokchon Lake walk','Songridan-gil cafés'],
+  eat:['Songridan-gil, book or eat by 19:00'],
+  tip:'Be at your spot by 22:30.'},
+'s-lotteworld': {city:'seoul', area:'Jamsil', name:'Lotte World countdown party', ko:'롯데월드 어드벤처', kind:'activity', mix:'sights', lat:37.5111, lng:127.0981, time:'Afternoon',
+  blurb:'Indoor theme park open late on the 31st, next to the tower.',
+  do:['Indoor rides','Countdown event'],
   eat:['Park food'],
-  tip:'Check the exact NYE hours and ticket price on the Lotte World site.'},
-'s-coex': {city:'seoul', area:'Samseong', name:'Starfield COEX Library & Bongeunsa', ko:'별마당도서관', kind:'shop', mix:'both', lat:37.5103, lng:127.0600, time:'2–3h',
-  blurb:'The giant bookshelf atrium in COEX Mall, plus a big Buddhist temple across the road.',
-  do:['Starfield Library atrium','COEX Mall shopping','Bongeunsa temple'],
+  tip:'Check NYE hours on the Lotte World site.'},
+'s-coex': {city:'seoul', area:'Samseong', name:'Starfield Library and Bongeunsa', ko:'별마당도서관', kind:'shop', mix:'both', lat:37.5103, lng:127.0600, time:'2h',
+  blurb:'The giant bookshelf atrium, and a temple across the road.',
+  do:['Starfield Library','COEX Mall','Bongeunsa temple'],
   eat:['COEX food courts']},
-'s-dosan': {city:'seoul', area:'Apgujeong / Dosan', name:'Dosan, Apgujeong Rodeo & Garosu-gil', ko:'도산공원', kind:'shop', mix:'leisure', lat:37.5250, lng:127.0350, time:'3–4h', fresh:true,
-  blurb:'Gangnam\'s fashion streets, with flagship stores that are half art installation.',
-  do:['Haus Dosan (Gentle Monster / Nudake / Tamburins flagship)','Apgujeong Rodeo boutiques','Garosu-gil'],
-  eat:['Nudake: art-piece desserts','Dosan-daero restaurants']},
-'s-hyundai': {city:'seoul', area:'Yeouido', name:'The Hyundai Seoul & Yeouido Hangang Park', ko:'더현대 서울', kind:'shop', mix:'leisure', lat:37.5259, lng:126.9284, time:'3h', fresh:true,
-  blurb:'Seoul\'s most-hyped mall (indoor garden, pop-ups, Christmas decorations), then the river.',
-  do:['The Hyundai Seoul: pop-ups, indoor garden, basement food hall','Yeouido Hangang Park riverside walk','Han River ramyeon at the riverside convenience store'],
-  eat:['Basement food hall','Han River convenience-store ramyeon'],
-  tip:'Very busy at weekends and holidays. Check 1 Jan hours.'},
-'s-dragonhill': {city:'seoul', area:'Yongsan', name:'Dragon Hill Spa (jjimjilbang)', ko:'드래곤힐스파', kind:'rest', mix:'leisure', lat:37.5292, lng:126.9655, time:'3h',
-  blurb:'The big, open-24h jjimjilbang next to Yongsan Station, about 10 min from the Airbnb. A perfect post-NYE recovery.',
-  do:['Charcoal kiln saunas, salt room, outdoor bath','Sikhye & eggs, nap on the heated floor','Yongsan I\'Park Mall next door'],
-  eat:['Spa snack bar','I\'Park Mall restaurants'],
-  tip:'Signs and staff in English, Chinese and Japanese.'},
-'s-namsan': {city:'seoul', area:'Namsan', name:'N Seoul Tower at night', ko:'N서울타워', kind:'landmark', mix:'sights', lat:37.5512, lng:126.9882, time:'2h', classic:true,
-  blurb:'The city-lights view. Close to the Airbnb, but classic, so skip it if you went last time.',
-  do:['Namsan cable car or the bus up','Observatory & love locks'],
-  eat:['Namsan donkatsu street (at the foot of the hill)']},
-'s-sunrise': {city:'seoul', area:'Achasan / Namsan', name:'First sunrise of 2027 (optional)', ko:'아차산', kind:'activity', mix:'sights', lat:37.5527, lng:127.1001, time:'early',
-  blurb:'Koreans greet the first sunrise (haedoji) on 1 Jan. Achasan is the popular easy hike; Namsan is closer to the Airbnb.',
-  do:['Sunrise is around 07:45','Achasan sunrise plaza (~30-min hike)','Or Namsan\'s Palgakjeong (closer)'],
-  eat:['Tteokguk (rice-cake soup), the New Year\'s Day dish'],
-  tip:'Realistically only for the keen. Most of the group will want to sleep in after NYE.'},
-'s-tteokguk': {city:'seoul', area:'Itaewon / Hannam', name:'Sleep in + tteokguk brunch', ko:'한남동', kind:'rest', mix:'leisure', lat:37.5365, lng:127.0005, time:'late morning',
-  blurb:'Recover from the countdown, then the traditional New Year bowl of rice-cake soup.',
-  do:['Slow morning at the Airbnb'],
-  eat:['Tteokguk (rice-cake soup): eating it "adds a year" on New Year\'s Day']},
-'s-mangwon': {city:'seoul', area:'Mangwon / Yeonnam / Hongdae', name:'Mangwon Market, Yeonnam & Hongdae', ko:'망원시장', kind:'shop', mix:'leisure', lat:37.5560, lng:126.9060, time:'day', fresh:true,
-  blurb:'A great last day because it sits on the AREX line: Hongik Univ. Stn has a direct train to Incheon Airport.',
-  do:['Mangwon Market snacks','Yeonnam-dong cafés & the Gyeongui Line Forest Park','Hongdae shopping & street performers'],
-  eat:['Mangwon Market croquettes & dakgangjeong (sweet fried chicken)','Tuk Tuk Noodle Thai, Yeonnam (Michelin Bib)','Yeonnam café-hopping'],
-  tip:'Store bags in Hongik Univ. Stn lockers / luggage service, then AREX straight to T1 at night.'},
-'s-lastshop': {city:'seoul', area:'Myeongdong / Seoul Station', name:'Myeongdong + Lotte Mart Seoul Station', ko:'롯데마트 서울역점', kind:'shop', mix:'leisure', lat:37.5559, lng:126.9708, time:'day',
-  blurb:'The souvenir-snack run: Lotte Mart at Seoul Station is the classic last stop before the AREX.',
-  do:['Myeongdong K-beauty top-ups','Lotte Mart Seoul Station: snacks & instant food to bring home','AREX from Seoul Station'],
-  eat:['Myeongdong Kyoja','Seoul Station food court']},
-'s-paradise': {city:'seoul', area:'Yeongjong (near ICN)', name:'Paradise City by the airport', ko:'파라다이스시티 씨메르', kind:'rest', mix:'leisure', lat:37.4371, lng:126.4580, time:'evening',
-  blurb:'Kill the hours before a 02:25 flight in style: an art-filled resort with the Cimer spa, about 15 min from T1.',
-  do:['Cimer: spa & jjimjilbang','Wonderbox: indoor amusement park','Art collection in the lobby'],
+'s-dosan': {city:'seoul', area:'Apgujeong', name:'Dosan and Garosu-gil', ko:'도산공원', kind:'shop', mix:'leisure', lat:37.5250, lng:127.0350, time:'3h',
+  blurb:'Gangnam fashion streets and art-like flagship stores.',
+  do:['Haus Dosan (Gentle Monster)','Apgujeong Rodeo','Garosu-gil'],
+  eat:['Nudake desserts']},
+'s-hyundai': {city:'seoul', area:'Yeouido', name:'The Hyundai Seoul and Han River', ko:'더현대 서울', kind:'shop', mix:'leisure', lat:37.5259, lng:126.9284, time:'3h',
+  blurb:'Seoul\'s most hyped mall, then the riverside.',
+  do:['Pop-ups and indoor garden','Yeouido Hangang Park'],
+  eat:['Basement food hall','River ramyeon']},
+'s-dragonhill': {city:'seoul', area:'Yongsan', name:'Dragon Hill Spa', ko:'드래곤힐스파', kind:'rest', mix:'leisure', lat:37.5292, lng:126.9655, time:'3h',
+  blurb:'Big 24-hour jjimjilbang, 10 min from the Airbnb.',
+  do:['Saunas and baths','Yongsan I\'Park Mall next door'],
+  eat:['Sikhye and eggs']},
+'s-namsan': {city:'seoul', area:'Namsan', name:'N Seoul Tower at night', ko:'N서울타워', kind:'landmark', mix:'sights', lat:37.5512, lng:126.9882, time:'2h',
+  blurb:'City-lights view, close to the Airbnb.',
+  do:['Cable car up','Observatory'],
+  eat:['Namsan donkatsu street']},
+'s-sunrise': {city:'seoul', area:'Achasan', name:'First sunrise of 2027', ko:'아차산', kind:'activity', mix:'sights', lat:37.5527, lng:127.1001, time:'Early',
+  blurb:'Koreans greet the first sunrise on 1 Jan. Sunrise around 07:45.',
+  do:['Achasan, 30 min hike','Or Namsan (closer)'],
+  eat:['Tteokguk (rice-cake soup)']},
+'s-tteokguk': {city:'seoul', area:'Itaewon', name:'Sleep in and tteokguk brunch', ko:'한남동', kind:'rest', mix:'leisure', lat:37.5365, lng:127.0005, time:'Late morning',
+  blurb:'Recover, then the traditional New Year rice-cake soup.',
+  do:['Slow morning'],
+  eat:['Tteokguk']},
+'s-mangwon': {city:'seoul', area:'Hongdae', name:'Mangwon Market, Yeonnam and Hongdae', ko:'망원시장', kind:'shop', mix:'leisure', lat:37.5560, lng:126.9060, time:'Day',
+  blurb:'On the airport train line, so no backtracking at night.',
+  do:['Mangwon Market snacks','Yeonnam cafés','Hongdae shopping'],
+  eat:['Croquettes and sweet fried chicken','Tuk Tuk Noodle Thai'],
+  tip:'Store bags at Hongik Univ Stn, then AREX to T1.'},
+'s-lastshop': {city:'seoul', area:'Seoul Station', name:'Myeongdong and Lotte Mart', ko:'롯데마트 서울역점', kind:'shop', mix:'leisure', lat:37.5559, lng:126.9708, time:'Day',
+  blurb:'Last K-beauty run and the classic snack haul.',
+  do:['Myeongdong','Lotte Mart Seoul Station'],
+  eat:['Myeongdong Kyoja']},
+'s-incheon-last': {city:'seoul', area:'Incheon', name:'Incheon on the way out', ko:'인천 차이나타운', kind:'daytrip', mix:'both', lat:37.4757, lng:126.6178, time:'Day', pairs:{t:'air-songdo'},
+  blurb:'Spend the last day by the airport, without carrying your bags.',
+  plan:[['11:00','Check out, AREX to T1 with bags, about 1h'],['12:15','Leave bags at T1 storage, 3F opposite check-in B'],['13:00','Taxi to Chinatown, 35 min'],['13:45','Chinatown and jjajangmyeon'],['15:00','Fairy-tale Village and Wolmido'],['17:30','Songdo Central Park and dinner'],['21:30','Taxi back to T1, collect bags']],
+  eat:['Jjajangmyeon in Chinatown','Hwadeok oven dumplings','Dinner in Songdo'],
+  tip:'Works well. Check the storage closing time and get back before it closes.'},
+'s-paradise': {city:'seoul', area:'Near ICN', name:'Paradise City by the airport', ko:'파라다이스시티 씨메르', kind:'rest', mix:'leisure', lat:37.4371, lng:126.4580, time:'Evening',
+  blurb:'Spa and art resort 15 min from T1. Shower before the red-eye.',
+  do:['Cimer spa','Wonderbox indoor rides'],
   eat:['Resort restaurants'],
-  tip:'Check Cimer closing time and book online. Shuttle or short taxi to T1.'},
+  tip:'Check Cimer closing time.'},
 /* airport transfer choices */
-'air-hongdae': {city:'seoul', area:'Hongik Univ. Stn', name:'AREX from Hongik Univ. (all-stop)', ko:'홍대입구역', kind:'transit', mix:'leisure', lat:37.5572, lng:126.9245, time:'≈1h',
-  blurb:'Ride straight from Hongdae to T1 with your stored bags. No backtracking.',
-  do:['Board by ~21:30–22:00 for a relaxed check-in','Check the last all-stop train times on the AREX site'],
-  eat:['Dinner in Hongdae first']},
+'air-hongdae': {city:'seoul', area:'Hongik Univ Stn', name:'AREX from Hongdae', ko:'홍대입구역', kind:'transit', mix:'leisure', lat:37.5572, lng:126.9245, time:'1h',
+  blurb:'Pick up bags at the station and ride straight to T1.',
+  do:['Board by 22:00','Check last train times'],
+  eat:['Dinner in Hongdae']},
 'air-seoulstn': {city:'seoul', area:'Seoul Station', name:'AREX Express from Seoul Station', ko:'서울역', kind:'transit', mix:'leisure', lat:37.5547, lng:126.9707, time:'43 min',
-  blurb:'The non-stop express: Seoul Station to T1 in about 43 min (posted fare ₩13,000).',
-  do:['Express trains run roughly every 35 min','Note: last trains are around 23:00; check the timetable'],
-  eat:['Lotte Mart Seoul Station snack run before']},
-'air-taxi': {city:'seoul', area:'Itaewon', name:'Taxi / van from the Airbnb', ko:'이태원', kind:'transit', mix:'leisure', lat:37.5345, lng:126.9944, time:'≈1h',
-  blurb:'The comfy option for 4 people with suitcases: book a Kakao T large taxi / van.',
-  do:['Ask the host to hold bags after check-out','Leave ~21:30'],
-  eat:['Last dinner in Itaewon / Hannam']},
+  blurb:'Non-stop to T1, ₩13,000.',
+  do:['Last express around 23:00, check the timetable'],
+  eat:['Lotte Mart snack run first']},
+'air-taxi': {city:'seoul', area:'Itaewon', name:'Taxi or van from the Airbnb', ko:'이태원', kind:'transit', mix:'leisure', lat:37.5345, lng:126.9944, time:'1h',
+  blurb:'Comfiest for 4 people with suitcases. Book a large Kakao T taxi.',
+  do:['Ask the host to hold bags','Leave around 21:30'],
+  eat:['Last dinner in Itaewon']},
+'air-songdo': {city:'seoul', area:'Songdo', name:'Taxi from Songdo to T1', ko:'송도센트럴파크', kind:'transit', mix:'leisure', lat:37.3925, lng:126.6390, time:'35 min',
+  blurb:'Over Incheon Bridge, then collect your bags at T1.',
+  do:['Leave Songdo by 21:30'],
+  eat:['Dinner in Songdo']},
 
 /* ---------------- NYE spots ---------------- */
-'nye-seokchon': {city:'seoul', area:'Jamsil', name:'Seokchon Lake: right under the tower', ko:'석촌호수 동호', kind:'nye', mix:'sights', lat:37.5098, lng:127.1062, time:'23:30–00:30',
-  blurb:'Front-row view. Songpa-gu\'s calendar lists a countdown at the Seokchon Lake East waterside stage from 23:30, with tower and lake fireworks.',
-  do:['Countdown event from 23:30, east lake stage','Media facade & lasers on the tower, then fireworks at midnight','Lotte says this year\'s show will be much bigger than last year\'s'],
-  eat:['Eat in Songridan-gil before 20:00'],
-  tip:'The biggest crowds, with police crowd control. Arrive by ~22:30 and agree on a meeting point if you get separated.'},
-'nye-hangang': {city:'seoul', area:'Jamsil Hangang Park', name:'Jamsil Hangang Park: Han River + tower', ko:'잠실한강공원', kind:'nye', mix:'sights', lat:37.5180, lng:127.0860, time:'23:00–00:30',
-  blurb:'This is your "Han River" option. The fireworks launch from the top of the tower, not over the river, so you watch across open space by the water.',
-  do:['Lotte has named it a good viewing spot for tower fireworks before','More room than Seokchon Lake','Convenience-store ramyeon & hot drinks by the river'],
-  eat:['Riverside convenience-store ramyeon','Bring hand warmers'],
-  tip:'Exposed and windy. Dress for −10°C wind chill. Sports Complex / Jamsilsaenae stations are nearby.'},
-'nye-ttukseom': {city:'seoul', area:'Ttukseom Hangang Park', name:'Ttukseom: across the river, ramyeon in hand', ko:'뚝섬한강공원', kind:'nye', mix:'sights', lat:37.5296, lng:127.0699, time:'23:00–00:30',
-  blurb:'Watch the tower from the north bank across the Han. Calmer, and the trip home to Itaewon is easier.',
-  do:['Ttukseom Resort area, a long-time recommended view spot for tower fireworks','Han River ramyeon & fried chicken','Combine with the Hangang Night Sauna earlier that evening (31 Dec session)'],
-  eat:['Han River ramyeon machines','Fried chicken delivered to the park'],
-  tip:'The tower looks smaller from here (~3–4 km), but there\'s much less crush. Line 7 Ttukseom Resort Stn.'},
-'nye-olympic': {city:'seoul', area:'Olympic Park', name:'Olympic Park (Peace Gate plaza)', ko:'올림픽공원 평화의문', kind:'nye', mix:'sights', lat:37.5170, lng:127.1215, time:'23:00–00:30',
-  blurb:'A wide plaza with a clear line of sight to the tower, about 1.5 km away.',
-  do:['Open plaza, easier to stand together as a group'],
-  eat:['Bangi-dong restaurants before'],
-  tip:'Olympic Park Stn (Line 5/9) or Mongchontoseong Stn.'},
-'nye-ddp': {city:'seoul', area:'Dongdaemun', name:'DDP countdown with fireworks', ko:'동대문디자인플라자', kind:'nye', mix:'sights', lat:37.5665, lng:127.0092, time:'23:00–01:00',
-  blurb:'Seoul City\'s official countdown with a media facade, live acts and rooftop fireworks. Closer to Itaewon.',
-  do:['Official programme: media facade, performances, fireworks','Last year the fireworks started around 23:55'],
-  eat:['Dongdaemun dakhanmari before'],
-  tip:'Smaller fireworks than Lotte, but a festival atmosphere and a shorter trip home.'},
-'nye-bosingak': {city:'seoul', area:'Jongno', name:'Bosingak bell (no fireworks)', ko:'보신각', kind:'nye', mix:'sights', lat:37.5701, lng:126.9834, time:'23:15–00:25',
-  blurb:'The traditional one: 33 bell strikes at midnight, with a media facade and light show. It\'s on TV nationwide.',
-  do:['Bell ringing 23:15–00:25','Gwanghwamun countdown show nearby (23:00–00:30)'],
-  eat:['Jongno pojangmacha'],
-  tip:'Hundreds of thousands of people. Last year Jonggak Stn trains didn\'t stop 23:00–01:00.'},
+'nye-seokchon': {city:'seoul', area:'Jamsil', name:'Seokchon Lake', ko:'석촌호수 동호', kind:'nye', mix:'sights', lat:37.5098, lng:127.1062, time:'23:30',
+  blurb:'Front row, right under the tower. Countdown stage from 23:30.',
+  do:['Lasers and media facade, then fireworks at midnight'],
+  eat:['Songridan-gil before 20:00'],
+  tip:'Biggest crowds. Arrive by 22:30.'},
+'nye-hangang': {city:'seoul', area:'Jamsil Hangang Park', name:'Jamsil Hangang Park', ko:'잠실한강공원', kind:'nye', mix:'sights', lat:37.5180, lng:127.0860, time:'23:00',
+  blurb:'Your Han River option. The tower is about 1.5 km away across open riverside.',
+  do:['More space than Seokchon Lake','Ramyeon and hot drinks by the river'],
+  eat:['Riverside convenience store'],
+  tip:'Windy. Dress for minus 10°C.'},
+'nye-ttukseom': {city:'seoul', area:'Ttukseom', name:'Ttukseom Hangang Park', ko:'뚝섬한강공원', kind:'nye', mix:'sights', lat:37.5296, lng:127.0699, time:'23:00',
+  blurb:'Across the river from the tower. Calmer, easier trip home.',
+  do:['Tower view across the Han','Pair with the night sauna earlier'],
+  eat:['Han River ramyeon'],
+  tip:'Tower looks smaller, 3 to 4 km away.'},
+'nye-olympic': {city:'seoul', area:'Olympic Park', name:'Olympic Park plaza', ko:'올림픽공원 평화의문', kind:'nye', mix:'sights', lat:37.5170, lng:127.1215, time:'23:00',
+  blurb:'Wide plaza with a clear view of the tower.',
+  do:['Easy to stand together as a group'],
+  eat:['Bangi-dong restaurants']},
+'nye-ddp': {city:'seoul', area:'Dongdaemun', name:'DDP countdown', ko:'동대문디자인플라자', kind:'nye', mix:'sights', lat:37.5665, lng:127.0092, time:'23:00',
+  blurb:'Seoul City\'s official countdown with live acts and fireworks.',
+  do:['Media facade, performances, fireworks'],
+  eat:['Dakhanmari before'],
+  tip:'Smaller fireworks, shorter trip home.'},
+'nye-bosingak': {city:'seoul', area:'Jongno', name:'Bosingak bell', ko:'보신각', kind:'nye', mix:'sights', lat:37.5701, lng:126.9834, time:'23:15',
+  blurb:'The traditional 33 bell strikes. No fireworks.',
+  do:['Bell ringing at midnight'],
+  eat:['Jongno street tents'],
+  tip:'Huge crowds. Nearby station skipped.'},
 
-/* ---------------- DAY TRIPS (whole day) ---------------- */
-'trip-gapyeong': {city:'trip', area:'Gapyeong', name:'Gapyeong: Nami Island + Garden of Morning Calm lights', ko:'아침고요수목원', kind:'daytrip', mix:'sights', lat:37.7440, lng:127.3530, time:'full day', fresh:true,
-  blurb:'The classic winter day out: an island of tree-lined paths by day, and a whole garden lit up at night.',
-  getting:'ITX-Cheongchun from Yongsan (≈10 min from the Airbnb) to Gapyeong, about 1h. For 4 people, a private van / day-tour package is easier between stops.',
-  plan:[['09:00','ITX from Yongsan to Gapyeong'],['10:15','Taxi to the Nami Island ferry (≈10 min)'],['10:30','Nami Island: tree-lined paths, winter scenery'],['13:00','Lunch: Gapyeong dakgalbi (spicy stir-fried chicken)'],['14:30','Optional: Gapyeong Rail Park rail bike or Petite France'],['16:30','Taxi to the Garden of Morning Calm (≈40 min)'],['17:00','Lights switch on; "Five-colour Starlight Garden" until 21:00 (Sat to 23:00)'],['20:00','Taxi to Cheongpyeong Stn → train back to Seoul']],
-  do:['Nami Island','Garden of Morning Calm lighting festival (4 Dec 2026 – 14 Mar 2027)','Petite France / rail bike (optional)'],
-  eat:['Dakgalbi','Pine-nut (jat) dishes, a Gapyeong speciality'],
-  tip:'Check garden ticket prices and the Nami ferry times online. It\'s much colder than Seoul, so dress warmly.',
-  stops:[['Gapyeong Stn',37.8143,127.5108],['Nami Island',37.7906,127.5255],['Garden of Morning Calm',37.7440,127.3530]]},
-'trip-suwon': {city:'trip', area:'Suwon', name:'Suwon: Hwaseong Fortress & Haenggung-dong cafés', ko:'수원화성', kind:'daytrip', mix:'both', lat:37.2820, lng:127.0143, time:'full day', fresh:true,
-  blurb:'A UNESCO fortress wall you can walk, a café-packed old town at its foot, and Suwon\'s famous galbi and fried chicken.',
-  getting:'From Yongsan: Line 1 to Suwon (~1h), or a faster ITX / Mugunghwa train (~30–40 min). Then a short taxi to the fortress.',
-  plan:[['10:00','Train from Yongsan to Suwon'],['11:00','Hwaseong Haenggung (palace)'],['12:30','Lunch: Suwon wang-galbi (big marinated beef ribs)'],['14:00','Walk the fortress wall: Hwaseomun, Banghwasuryujeong'],['16:00','Haenggung-dong café-hopping'],['18:00','Suwon Chicken Street'],['19:30','Optional: Starfield Suwon\'s Byeolmadang Library, then train back']],
-  do:['Hwaseong Fortress wall walk','Hwaseong Haenggung','Haenggung-dong cafés','Starfield Suwon library'],
-  eat:['Suwon galbi: Bon Suwon Galbi or Gabojeong (reserve)','Suwon Chicken Street: Jinmi Tongdak'],
+/* ---------------- DAY TRIPS ---------------- */
+'trip-suwon': {city:'trip', area:'Suwon', name:'Suwon fortress and cafés', ko:'수원화성', kind:'daytrip', mix:'both', lat:37.2820, lng:127.0143, time:'Full day',
+  blurb:'Walk a UNESCO fortress wall, then café-hop and eat galbi and chicken.',
+  getting:'Train from Yongsan, 30 min to 1h.',
+  plan:[['10:00','Train from Yongsan'],['11:00','Hwaseong Haenggung palace'],['12:30','Suwon galbi lunch'],['14:00','Fortress wall walk'],['16:00','Haenggung-dong cafés'],['18:00','Suwon Chicken Street'],['19:30','Starfield Library, then home']],
+  do:['Fortress wall','Haenggung-dong cafés','Starfield Suwon library'],
+  eat:['Bon Suwon Galbi or Gabojeong','Jinmi Tongdak fried chicken'],
   stops:[['Suwon Stn',37.2660,127.0000],['Hwaseong Haenggung',37.2818,127.0136],['Banghwasuryujeong',37.2875,127.0222],['Starfield Suwon',37.2876,126.9910]]},
-'trip-ski': {city:'trip', area:'Chuncheon', name:'Snow day: Elysian Gangchon + Chuncheon dakgalbi', ko:'엘리시안강촌', kind:'daytrip', mix:'sights', lat:37.8200, lng:127.5960, time:'full day', fresh:true,
-  blurb:'Ski or sledge for the day. This resort opened on 28 Nov and has its own station on the Gyeongchun Line.',
-  getting:'Gyeongchun Line (from Sangbong / Cheongnyangni) to Baegyang-ri Stn, which connects to the resort. ITX-Cheongchun from Yongsan also stops at Chuncheon.',
-  plan:[['08:30','Train towards Baegyang-ri'],['10:00','Rentals + a beginner lesson'],['13:00','Lunch at the resort'],['14:00','More slopes, or the snow-play area'],['17:00','Train to Chuncheon'],['18:00','Chuncheon dakgalbi & makguksu dinner'],['20:00','ITX back to Yongsan']],
-  do:['Ski / snowboard lessons for beginners','Snow sledding','Chuncheon dakgalbi street'],
-  eat:['Chuncheon dakgalbi','Makguksu (buckwheat noodles)'],
-  tip:'Book lessons and rental packages ahead (Klook / Trip.com sell bundles). Bring gloves and goggles.',
-  stops:[['Elysian Gangchon',37.8200,127.5960],['Chuncheon (dakgalbi street)',37.8800,127.7290]]},
-'trip-gangneung': {city:'trip', area:'Gangneung', name:'Gangneung by KTX: coffee coast & sundubu', ko:'안목해변 커피거리', kind:'daytrip', mix:'both', lat:37.7720, lng:128.9470, time:'long day', fresh:true,
-  blurb:'East Sea beaches, Korea\'s "coffee city" and tofu villages, all about 2h away by KTX.',
-  getting:'KTX Gangneung Line from Seoul Stn / Cheongnyangni (≈2h). Taxis around town.',
-  plan:[['08:00','KTX to Gangneung'],['10:30','Chodang Sundubu Village: tofu stew breakfast + sundubu gelato'],['12:00','Gyeongpo Lake & beach'],['14:00','Anmok Coffee Street: beachfront cafés'],['16:00','Jumunjin breakwater (the "Goblin" drama spot), or Terarosa Coffee Factory'],['19:00','KTX back to Seoul']],
-  do:['Anmok Coffee Street','Chodang Sundubu Village','Gyeongpo beach','Jumunjin'],
-  eat:['Chodang sundubu (soft tofu)','Sundubu gelato','Fresh hoe (raw fish) at Jumunjin'],
-  tip:'Book KTX seats early. Holiday-week trains to the east coast fill up.',
-  stops:[['Gangneung Stn',37.7640,128.8990],['Chodang Sundubu Village',37.7905,128.9150],['Anmok Coffee Street',37.7720,128.9470],['Jumunjin',37.8920,128.8310]]},
-'trip-incheon': {city:'trip', area:'Incheon', name:'Incheon: Chinatown, Fairy-tale Village & Songdo', ko:'인천 차이나타운', kind:'daytrip', mix:'both', lat:37.4757, lng:126.6178, time:'full day', fresh:true,
-  blurb:'Korea\'s only official Chinatown, birthplace of jjajangmyeon, next to a colourful fairy-tale mural village, then futuristic Songdo.',
-  getting:'Line 1 from Yongsan to Incheon Stn (~1h10). Taxi to Songdo (~25 min).',
-  plan:[['10:00','Line 1 to Incheon Stn'],['11:15','Chinatown + Jajangmyeon Museum'],['12:30','Lunch: jjajangmyeon & dumplings'],['13:30','Songwol-dong Fairy-tale Village'],['15:00','Wolmido seafront'],['17:00','Songdo Central Park: canal, skyline lights'],['19:00','Back to Seoul']],
-  do:['Chinatown & Jajangmyeon Museum','Songwol-dong Fairy-tale Village','Songdo Central Park'],
-  eat:['Jjajangmyeon in Chinatown','Hwadeok mandu (oven dumplings)'],
-  stops:[['Incheon Stn / Chinatown',37.4757,126.6178],['Fairy-tale Village',37.4790,126.6200],['Songdo Central Park',37.3925,126.6390]]},
-'trip-paju': {city:'trip', area:'Paju', name:'Paju (no DMZ): Heyri, Book City & Provence Village', ko:'헤이리예술마을', kind:'daytrip', mix:'both', lat:37.7890, lng:126.6990, time:'full day', fresh:true,
-  blurb:'Galleries and cafés in an architects\' village, a library with floor-to-ceiling shelves, and a pastel village that lights up at night.',
-  getting:'Bus 2200 from Hapjeong to Heyri (~1h), or hire a van for 4 to hop between stops.',
-  plan:[['10:00','Bus to Paju'],['11:00','Paju Book City: Forest of Wisdom library'],['13:00','Lunch in Heyri'],['14:00','Heyri Art Village galleries & cafés'],['16:00','Lotte Premium Outlets Paju'],['17:30','Paju Provence Village light displays'],['19:30','Back to Seoul']],
-  do:['Forest of Wisdom (Paju Book City)','Heyri Art Village','Provence Village lights','Lotte Premium Outlets Paju'],
-  eat:['Heyri cafés','Paju jangdan-kong (soybean) dishes'],
-  stops:[['Paju Book City',37.7110,126.6880],['Heyri Art Village',37.7890,126.6990],['Provence Village',37.7385,126.7035]]},
-'trip-everland': {city:'trip', area:'Yongin', name:'Everland theme park', ko:'에버랜드', kind:'daytrip', mix:'sights', lat:37.2940, lng:127.2020, time:'full day',
-  blurb:'Korea\'s biggest theme park: the T Express wooden coaster, Panda World and winter lights.',
-  getting:'Bus 5002 from Gangnam (~1h). From Itaewon, add ~30 min to get to Gangnam.',
-  plan:[['09:00','Head to Gangnam → bus 5002'],['10:00','Rides: T Express first, before queues'],['13:00','Lunch in the park'],['14:00','Panda World, Safari World'],['18:00','Night parade / lights'],['20:00','Bus back']],
-  do:['T Express','Panda World','Safari World'],
+'trip-pocheon': {city:'trip', area:'Pocheon', name:'Pocheon ice festival, quarry lake and lights', ko:'포천아트밸리', kind:'daytrip', mix:'sights', lat:37.9262, lng:127.2208, time:'Full day',
+  blurb:'Snow sledding and ice fishing, an emerald quarry lake, then a light festival.',
+  getting:'No subway. A hired van or driver for 4 is easiest (about 1h20 each way).',
+  plan:[['09:00','Leave Seoul by van'],['10:30','Baegun Valley winter festival: tube sledding, ice fishing, igloos'],['13:00','Idong galbi and makgeolli lunch'],['14:30','Pocheon Art Valley: granite cliffs around an emerald lake'],['17:00','Herb Island light festival and Santa village'],['19:30','Drive back to Seoul']],
+  do:['Winter festival, 24 Dec to 9 Feb, 09:00 to 17:00','Art Valley quarry lake','Herb Island light tunnel'],
+  eat:['Idong galbi (sweet marinated short rib)','Idong makgeolli','Grilled trout at the festival'],
+  tip:'Sledding ₩15,000. Colder than Seoul, wear boots.',
+  stops:[['Baegun Valley festival',38.0680,127.4140],['Idong galbi street',38.0350,127.3710],['Pocheon Art Valley',37.9262,127.2208],['Herb Island',37.9434,127.1676]]},
+'trip-yangpyeong': {city:'trip', area:'Yangpyeong', name:'Yangpyeong river gardens and cafés', ko:'두물머리', kind:'daytrip', mix:'both', lat:37.5390, lng:127.3150, time:'Day',
+  blurb:'Where two rivers meet, a water garden and big riverside cafés. Easy by train.',
+  getting:'Gyeongui-Jungang Line from Yongsan to Yangsu, about 1h.',
+  plan:[['10:00','Train from Yongsan to Yangsu'],['11:15','Semiwon water garden'],['12:30','Walk the bridge to Dumulmeori'],['13:00','Lotus-leaf hot dog and lunch'],['14:30','Riverside café'],['16:30','Train back, dinner in Seoul']],
+  do:['Dumulmeori riverside','Semiwon garden','Riverside cafés'],
+  eat:['Dumulmeori lotus hot dog','Riverside café desserts'],
+  stops:[['Yangsu Stn',37.5455,127.3290],['Semiwon',37.5379,127.3203],['Dumulmeori',37.5390,127.3150]]},
+'trip-jeonju': {city:'trip', area:'Jeonju', name:'Jeonju hanok city by KTX', ko:'전주한옥마을', kind:'daytrip', mix:'both', lat:35.8150, lng:127.1530, time:'Long day',
+  blurb:'Korea\'s food city: 700 hanok houses, bibimbap and makgeolli.',
+  getting:'KTX from Yongsan, about 1h40 to 2h.',
+  plan:[['08:30','KTX from Yongsan'],['10:30','Jeonju Hanok Village in hanbok'],['12:30','Jeonju bibimbap lunch'],['14:00','Gyeonggijeon shrine and Omokdae lookout'],['16:00','Jaman mural village and cafés'],['18:00','Makgeolli house dinner'],['19:30','KTX back']],
+  do:['Hanok Village','Gyeonggijeon shrine','Jaman mural village'],
+  eat:['Jeonju bibimbap','Kongnamul gukbap','Makgeolli with side dishes'],
+  tip:'Book KTX seats early.',
+  stops:[['Jeonju Stn',35.8500,127.1620],['Hanok Village',35.8150,127.1530],['Jaman mural village',35.8180,127.1580]]},
+'trip-ski': {city:'trip', area:'Chuncheon', name:'Snow day at Elysian Gangchon', ko:'엘리시안강촌', kind:'daytrip', mix:'sights', lat:37.8200, lng:127.5960, time:'Full day',
+  blurb:'Ski or sledge, then Chuncheon dakgalbi for dinner.',
+  getting:'Gyeongchun Line to Baegyang-ri Stn, which connects to the resort.',
+  plan:[['08:30','Train to Baegyang-ri'],['10:00','Rentals and a beginner lesson'],['13:00','Lunch at the resort'],['17:00','Train to Chuncheon'],['18:00','Dakgalbi dinner'],['20:00','ITX back to Yongsan']],
+  do:['Beginner lessons','Snow sledding'],
+  eat:['Chuncheon dakgalbi','Makguksu'],
+  tip:'Book lesson and rental bundles ahead.',
+  stops:[['Elysian Gangchon',37.8200,127.5960],['Chuncheon',37.8800,127.7290]]},
+'trip-gangneung': {city:'trip', area:'Gangneung', name:'Gangneung coffee coast by KTX', ko:'안목해변 커피거리', kind:'daytrip', mix:'both', lat:37.7720, lng:128.9470, time:'Long day',
+  blurb:'East Sea beaches, coffee street and tofu villages.',
+  getting:'KTX from Seoul Stn, about 2h.',
+  plan:[['08:00','KTX to Gangneung'],['10:30','Chodang tofu breakfast'],['12:00','Gyeongpo beach'],['14:00','Anmok Coffee Street'],['16:00','Jumunjin breakwater'],['19:00','KTX back']],
+  do:['Anmok Coffee Street','Gyeongpo beach','Jumunjin'],
+  eat:['Chodang sundubu','Sundubu gelato'],
+  stops:[['Gangneung Stn',37.7640,128.8990],['Chodang',37.7905,128.9150],['Anmok',37.7720,128.9470],['Jumunjin',37.8920,128.8310]]},
+'trip-incheon': {city:'trip', area:'Incheon', name:'Incheon Chinatown and Songdo', ko:'인천 차이나타운', kind:'daytrip', mix:'both', lat:37.4757, lng:126.6178, time:'Full day',
+  blurb:'Chinatown, a mural village, then futuristic Songdo. Also works on the last day.',
+  getting:'Line 1 from Yongsan to Incheon Stn, about 1h10.',
+  plan:[['10:00','Line 1 to Incheon Stn'],['11:15','Chinatown'],['12:30','Jjajangmyeon lunch'],['13:30','Fairy-tale Village'],['15:00','Wolmido seafront'],['17:00','Songdo Central Park'],['19:00','Back to Seoul']],
+  do:['Chinatown','Fairy-tale Village','Songdo Central Park'],
+  eat:['Jjajangmyeon','Oven dumplings'],
+  stops:[['Chinatown',37.4757,126.6178],['Fairy-tale Village',37.4790,126.6200],['Songdo Central Park',37.3925,126.6390]]},
+'trip-paju': {city:'trip', area:'Paju', name:'Paju art village and library', ko:'헤이리예술마을', kind:'daytrip', mix:'both', lat:37.7890, lng:126.6990, time:'Full day',
+  blurb:'Galleries, a floor-to-ceiling library and a village lit up at night. No DMZ.',
+  getting:'Bus from Hapjeong, about 1h, or a hired van.',
+  plan:[['10:00','Bus to Paju'],['11:00','Forest of Wisdom library'],['13:00','Heyri lunch and galleries'],['16:00','Paju outlets'],['17:30','Provence Village lights']],
+  do:['Forest of Wisdom','Heyri Art Village','Provence Village'],
+  eat:['Heyri cafés'],
+  stops:[['Paju Book City',37.7110,126.6880],['Heyri',37.7890,126.6990],['Provence Village',37.7385,126.7035]]},
+'trip-everland': {city:'trip', area:'Yongin', name:'Everland theme park', ko:'에버랜드', kind:'daytrip', mix:'sights', lat:37.2940, lng:127.2020, time:'Full day',
+  blurb:'Korea\'s biggest theme park with pandas and the T Express coaster.',
+  getting:'Bus 5002 from Gangnam, about 1h.',
+  plan:[['09:00','Bus from Gangnam'],['10:00','T Express first'],['14:00','Panda World and safari'],['18:00','Night parade']],
+  do:['T Express','Panda World'],
   eat:['Park food'],
   stops:[['Everland',37.2940,127.2020]]}
 };
 
-/* ---------------- DAYS ---------------- */
-var TRIP_IDS = ['trip-gapyeong','trip-suwon','trip-ski','trip-gangneung','trip-incheon','trip-paju','trip-everland'];
+var TRIP_IDS = ['trip-suwon','trip-pocheon','trip-yangpyeong','trip-jeonju','trip-ski','trip-gangneung','trip-incheon','trip-paju','trip-everland'];
+var TRIP_SHORT = {'trip-suwon':'Suwon','trip-pocheon':'Pocheon','trip-yangpyeong':'Yangpyeong','trip-jeonju':'Jeonju','trip-ski':'Snow day','trip-gangneung':'Gangneung','trip-incheon':'Incheon','trip-paju':'Paju','trip-everland':'Everland'};
 
+/* ---------------- DAYS ---------------- */
 var DAYS = [
- {id:'d1', date:'Fri 25 Dec', dnum:'25', dow:'Fri', city:'busan', title:'Land in Busan · Christmas by the sea', group:3, base:'hotel',
-  intro:'You\'ve flown overnight, so this day stays gentle and close to the hotel. It\'s Christmas Day, a public holiday in Korea, so expect crowds.',
+ {id:'d1', date:'Fri 25 Dec', dnum:'25', mon:'Dec', dow:'Fri', city:'busan', title:'Christmas by the sea', group:3, base:'hotel',
+  intro:'A gentle first day near the hotel after the red-eye.',
   slots:[
-   {id:'a', time:'07:10–09:30', label:'Arrive', fixed:true, note:'Land at Gimhae 07:10. A taxi to the hotel takes about 40–50 min, and with 3 of you splitting it, it\'s easier than the limousine bus. Check-in isn\'t until 16:00 (Fri), so drop your bags at the front desk.'},
-   {id:'m', time:'09:30–12:00', label:'Morning', opts:['b-haeundae-am','b-spaland'], def:'b-haeundae-am'},
-   {id:'p', time:'12:00–16:00', label:'Afternoon', opts:['b-blueline','b-yonggungsa','b-dongbaek'], def:'b-blueline'},
-   {id:'r', time:'16:00–18:00', label:'Check in', fixed:true, note:'Check in at 16:00 and take a nap. You\'ll want it.'},
-   {id:'e', time:'18:00–22:00', label:'Christmas night', opts:['b-haeundae-lights','b-xmasvillage'], def:'b-haeundae-lights'}
+   {id:'a', time:'07:10', label:'Arrive', fixed:true, note:'Taxi from Gimhae to the hotel, about 45 min. Leave bags at the desk.'},
+   {id:'m', time:'09:30', label:'Morning', opts:['b-haeundae-am','b-spaland'], def:'b-haeundae-am'},
+   {id:'p', time:'12:00', label:'Afternoon', opts:['b-blueline','b-yonggungsa','b-dongbaek'], def:'b-blueline'},
+   {id:'r', time:'16:00', label:'Check in', fixed:true, note:'Check in and nap.'},
+   {id:'e', time:'18:00', label:'Evening', opts:['b-haeundae-lights','b-xmasvillage'], def:'b-haeundae-lights'}
   ]},
- {id:'d2', date:'Sat 26 Dec', dnum:'26', dow:'Sat', city:'busan', title:'Old Busan by day · drone show by night', group:3, base:'hotel',
-  intro:'A one-way sweep from west to east: hillside village → old downtown → Yeongdo → Gwangalli, ending 15 min from the hotel. Saturday is drone-show night.',
+ {id:'d2', date:'Sat 26 Dec', dnum:'26', mon:'Dec', dow:'Sat', city:'busan', title:'Old Busan and the drone show', group:3, base:'hotel',
+  intro:'West to east in one sweep, ending 15 min from the hotel.',
   slots:[
-   {id:'m', time:'09:30–11:30', label:'Morning', opts:['b-gamcheon','b-taejongdae','b-songdo'], def:'b-gamcheon'},
-   {id:'l', time:'11:30–14:30', label:'Lunch & market', opts:['b-nampo'], def:'b-nampo'},
-   {id:'p', time:'14:30–17:30', label:'Afternoon', opts:['b-huinnyeoul','b-seomyeon','b-gwangbok-lights'], def:'b-huinnyeoul'},
-   {id:'e', time:'18:00–22:00', label:'Evening', opts:['b-gwangalli'], def:'b-gwangalli'}
+   {id:'m', time:'09:30', label:'Morning', opts:['b-gamcheon','b-taejongdae','b-songdo'], def:'b-gamcheon'},
+   {id:'l', time:'11:30', label:'Lunch', opts:['b-nampo'], def:'b-nampo'},
+   {id:'p', time:'14:30', label:'Afternoon', opts:['b-huinnyeoul','b-seomyeon','b-gwangbok-lights'], def:'b-huinnyeoul'},
+   {id:'e', time:'18:00', label:'Evening', opts:['b-gwangalli'], def:'b-gwangalli'}
   ]},
- {id:'d3', date:'Sun 27 Dec', dnum:'27', dow:'Sun', city:'transit', title:'KTX to Seoul · the 4th person joins', group:'3 → 4', base:'airbnb',
-  intro:'No early alarm. Check out at 11:00, have a Busan lunch by the station, and arrive in Seoul in time to settle in. Pick a train time below.',
+ {id:'d3', date:'Sun 27 Dec', dnum:'27', mon:'Dec', dow:'Sun', city:'transit', title:'KTX to Seoul', group:'3 to 4', base:'airbnb',
+  intro:'No early alarm. The 4th person joins in Seoul.',
   slots:[
-   {id:'m', time:'09:00–11:00', label:'Morning', opts:['b-slow','b-centum','b-spaland'], def:'b-slow'},
-   {id:'k', time:'midday', label:'KTX', opts:['ktx-mid','ktx-early','ktx-late'], def:'ktx-mid'},
-   {id:'e', time:'evening', label:'First night in Seoul', opts:['s-itaewon','s-hbc','s-mongtan'], def:'s-itaewon'}
+   {id:'m', time:'09:00', label:'Morning', opts:['b-slow','b-centum','b-spaland'], def:'b-slow'},
+   {id:'k', time:'Midday', label:'Train', opts:['ktx-mid','ktx-early','ktx-late'], def:'ktx-mid'},
+   {id:'e', time:'Evening', label:'Dinner', opts:['s-itaewon','s-hbc','s-mongtan'], def:'s-itaewon'}
   ]},
- {id:'d4', date:'Mon 28 Dec', dnum:'28', dow:'Mon', city:'seoul', title:'Seongsu day', group:4, base:'airbnb', swap:true,
-  intro:'Your Seongsu day: forest → cafés → pop-ups → one stop east for dinner. It all happens in one corner of the city, with no back-and-forth.',
+ {id:'d4', date:'Mon 28 Dec', dnum:'28', mon:'Dec', dow:'Mon', city:'seoul', title:'Seongsu day', group:4, base:'airbnb', swap:true,
+  intro:'Forest, cafés, pop-ups, then dinner one stop east.',
   slots:[
-   {id:'m', time:'10:30–12:30', label:'Late morning', opts:['s-seoulforest'], def:'s-seoulforest'},
-   {id:'p', time:'12:30–17:00', label:'Afternoon', opts:['s-seongsu','s-hyundai'], def:'s-seongsu'},
-   {id:'e', time:'17:30–21:30', label:'Evening', opts:['s-kondae','s-sauna'], def:'s-kondae'}
+   {id:'m', time:'10:30', label:'Morning', opts:['s-seoulforest'], def:'s-seoulforest'},
+   {id:'p', time:'12:30', label:'Afternoon', opts:['s-seongsu','s-hyundai'], def:'s-seongsu'},
+   {id:'e', time:'17:30', label:'Evening', opts:['s-kondae','s-sauna'], def:'s-kondae'}
   ]},
- {id:'d5', date:'Tue 29 Dec', dnum:'29', dow:'Tue', city:'seoul', title:'Day trip out of Seoul', group:4, base:'airbnb', swap:true, defMode:'trip-gapyeong',
-  intro:'Your first day out of the city. Gapyeong is the default because the Garden of Morning Calm lights are at their best in winter. Swap it for any other trip, or stay in town for a Gangnam day.',
+ {id:'d5', date:'Tue 29 Dec', dnum:'29', mon:'Dec', dow:'Tue', city:'seoul', title:'Day trip', group:4, base:'airbnb', swap:true, defMode:'trip-pocheon',
+  intro:'Out of the city. Pick a trip, or stay in town for Gangnam.',
   slots:[
-   {id:'m', time:'10:30–13:00', label:'Morning', opts:['s-coex'], def:'s-coex'},
-   {id:'p', time:'13:00–18:00', label:'Afternoon', opts:['s-dosan'], def:'s-dosan'},
-   {id:'e', time:'18:00–21:30', label:'Evening', opts:['s-hyundai','s-sauna'], def:'s-hyundai'}
+   {id:'m', time:'10:30', label:'Morning', opts:['s-coex'], def:'s-coex'},
+   {id:'p', time:'13:00', label:'Afternoon', opts:['s-dosan'], def:'s-dosan'},
+   {id:'e', time:'18:00', label:'Evening', opts:['s-hyundai','s-sauna'], def:'s-hyundai'}
   ]},
- {id:'d6', date:'Wed 30 Dec', dnum:'30', dow:'Wed', city:'seoul', title:'Old Seoul, new corners · winter lights', group:4, base:'airbnb', swap:true,
-  intro:'Downtown, but the parts first-timers miss: the Secret Garden, hanok alleys, the market, then the Winter Festival lights. All on foot from north to south.',
+ {id:'d6', date:'Wed 30 Dec', dnum:'30', mon:'Dec', dow:'Wed', city:'seoul', title:'Old Seoul and winter lights', group:4, base:'airbnb', swap:true,
+  intro:'The downtown spots first-timers miss, all on foot, ending at the lights.',
   slots:[
-   {id:'m', time:'10:00–12:30', label:'Morning', opts:['s-changdeok','s-seochon','s-gyeongbok','s-bukchon'], def:'s-changdeok'},
-   {id:'l', time:'12:30–15:00', label:'Lunch', opts:['s-ikseon','s-gwangjang'], def:'s-gwangjang'},
-   {id:'p', time:'15:00–17:30', label:'Afternoon', opts:['s-ikseon','s-ddp','s-euljiro'], def:'s-ikseon'},
-   {id:'e', time:'17:30–22:00', label:'Evening', opts:['s-gwanghwamun','s-euljiro','s-ddp'], def:'s-gwanghwamun'}
+   {id:'m', time:'10:00', label:'Morning', opts:['s-changdeok','s-seochon','s-gyeongbok','s-bukchon'], def:'s-changdeok'},
+   {id:'l', time:'12:30', label:'Lunch', opts:['s-gwangjang','s-ikseon'], def:'s-gwangjang'},
+   {id:'p', time:'15:00', label:'Afternoon', opts:['s-ikseon','s-ddp','s-myeongdong','s-euljiro'], def:'s-ikseon'},
+   {id:'e', time:'17:30', label:'Evening', opts:['s-gwanghwamun','s-euljiro','s-ddp'], def:'s-gwanghwamun'}
   ]},
- {id:'d7', date:'Thu 31 Dec', dnum:'31', dow:'Thu', city:'nye', title:'New Year\'s Eve · Lotte World Tower fireworks', group:4, base:'airbnb',
-  intro:'Spend the afternoon on the same side of the city as the fireworks. The midnight show launches from the top of Lotte World Tower, and you choose where to watch it from below.',
+ {id:'d7', date:'Thu 31 Dec', dnum:'31', mon:'Dec', dow:'Thu', city:'nye', title:'New Year\'s Eve', group:4, base:'airbnb',
+  intro:'Afternoon in Jamsil, fireworks from Lotte World Tower at midnight.',
   slots:[
-   {id:'m', time:'11:00–13:30', label:'Late morning', opts:['s-hannam','s-tteokguk'], def:'s-hannam'},
-   {id:'p', time:'14:00–20:00', label:'Afternoon & dinner', opts:['s-jamsil','s-lotteworld','s-coex'], def:'s-jamsil'},
-   {id:'n', time:'22:30–00:30', label:'Countdown', opts:['nye-seokchon','nye-hangang','nye-ttukseom','nye-olympic','nye-ddp','nye-bosingak'], def:'nye-hangang'},
-   {id:'h', time:'after midnight', label:'Getting home', fixed:true, note:'Last year Seoul ran subways and buses until about 02:00 on NYE. The 2026 plan isn\'t announced yet. Walk a station or two away from the crowd (e.g. Jamsilsaenae / Songpa) before boarding. Jamsil → Itaewon is about 40 min (Line 2 → Line 6). Taxis are nearly impossible right after midnight.'}
+   {id:'m', time:'11:00', label:'Morning', opts:['s-hannam','s-tteokguk'], def:'s-hannam'},
+   {id:'p', time:'14:00', label:'Afternoon', opts:['s-jamsil','s-lotteworld','s-coex'], def:'s-jamsil'},
+   {id:'n', time:'22:30', label:'Countdown', opts:['nye-hangang','nye-seokchon','nye-ttukseom','nye-olympic','nye-ddp','nye-bosingak'], def:'nye-hangang'},
+   {id:'h', time:'00:30', label:'Home', fixed:true, note:'Walk a station or two away from the crowd first. Jamsil to Itaewon is about 40 min by subway.'}
   ]},
- {id:'d8', date:'Fri 1 Jan', dnum:'1', dow:'Fri', city:'seoul', title:'New Year\'s Day · recover & wander', group:4, base:'airbnb', swap:true,
-  intro:'A slow day. Banks close on 1 Jan; most malls and cafés open, but check hours for museums and palaces.',
+ {id:'d8', date:'Fri 1 Jan', dnum:'1', mon:'Jan', dow:'Fri', city:'seoul', title:'New Year\'s Day', group:4, base:'airbnb', swap:true,
+  intro:'A slow day. Banks close, most malls and cafés open.',
   slots:[
-   {id:'m', time:'morning', label:'Morning', opts:['s-tteokguk','s-sunrise'], def:'s-tteokguk'},
-   {id:'p', time:'13:00–17:30', label:'Afternoon', opts:['s-dragonhill','s-hyundai','s-seochon','s-bukchon'], def:'s-dragonhill'},
-   {id:'e', time:'18:00–22:00', label:'Evening', opts:['s-hbc','s-euljiro','s-namsan','s-mongtan'], def:'s-hbc'}
+   {id:'m', time:'Morning', label:'Morning', opts:['s-tteokguk','s-sunrise'], def:'s-tteokguk'},
+   {id:'p', time:'13:00', label:'Afternoon', opts:['s-dragonhill','s-hyundai','s-seochon','s-bukchon'], def:'s-dragonhill'},
+   {id:'e', time:'18:00', label:'Evening', opts:['s-hbc','s-euljiro','s-namsan','s-mongtan'], def:'s-hbc'}
   ]},
- {id:'d9', date:'Sat 2 Jan', dnum:'2', dow:'Sat', city:'seoul', title:'Last day · fly out after midnight', group:4, base:'airbnb',
-  intro:'Your flight is at 02:25 on Sun 3 Jan, so today is a full day. Plan to be at Incheon T1 by about 23:00–23:30.',
+ {id:'d9', date:'Sat 2 Jan', dnum:'2', mon:'Jan', dow:'Sat', city:'seoul', title:'Last day', group:4, base:'airbnb',
+  intro:'Flight is 02:25 on the 3rd. Be at Incheon T1 by 23:00.',
   slots:[
-   {id:'c', time:'by 11:00', label:'Check out', fixed:true, note:'Check out (confirm the time with the host), then ask whether they can hold bags, or use lockers / a luggage service at the station on your way out (Hongik Univ. or Seoul Station).'},
-   {id:'p', time:'11:30–20:00', label:'Last day', opts:['s-mangwon','s-lastshop','s-hyundai','s-paradise'], def:'s-mangwon'},
-   {id:'t', time:'≈21:30', label:'To the airport', opts:['air-hongdae','air-seoulstn','air-taxi'], def:'air-hongdae'}
+   {id:'c', time:'11:00', label:'Check out', fixed:true, note:'Check out and take your bags. Each option below has its own bag plan.'},
+   {id:'p', time:'11:30', label:'Day', opts:['s-mangwon','s-incheon-last','s-lastshop','s-hyundai','s-paradise'], def:'s-mangwon'},
+   {id:'t', time:'21:30', label:'To airport', opts:['air-hongdae','air-songdo','air-seoulstn','air-taxi'], def:'air-hongdae'}
   ]}
 ];
 
-var KIND_LABEL = {landmark:'Landmark', shop:'Shopping', cafe:'Cafés', food:'Food', activity:'Activity', event:'Seasonal event', rest:'Rest', transit:'Transport', daytrip:'Day trip', nye:'Countdown spot'};
+var KIND_LABEL = {landmark:'Landmark', shop:'Shopping', cafe:'Cafés', food:'Food', activity:'Activity', event:'Seasonal', rest:'Rest', transit:'Transport', daytrip:'Day trip', nye:'Countdown'};
 </script>
 <script src="../finance/config.js"></script>
 <script>(function(){
@@ -1392,40 +1419,43 @@ var KIND_LABEL = {landmark:'Landmark', shop:'Shopping', cafe:'Cafés', food:'Foo
 var CITY_C = {busan:'var(--busan)', seoul:'var(--seoul)', trip:'var(--trip)', nye:'var(--nye)', transit:'var(--transit)'};
 var HEX = {busan:'#0d7a83', seoul:'#c24a12', trip:'#4d6b1b', nye:'#6b3fc4', transit:'#4a5568'};
 var KIND_HEX = {landmark:'#c24a12', shop:'#b0367a', cafe:'#8a5a2b', food:'#d08a12', activity:'#0d7a83', event:'#6b3fc4', rest:'#4a7fb5', transit:'#4a5568', daytrip:'#4d6b1b', nye:'#6b3fc4'};
-var CITY_NAME = {busan:'Busan', seoul:'Seoul', transit:'Busan → Seoul', nye:'Seoul · NYE', trip:'Day trip'};
+var CITY_NAME = {busan:'Busan', seoul:'Seoul', transit:'Busan to Seoul', nye:'Seoul', trip:'Day trip'};
 Object.keys(O).forEach(function(k){ O[k].id=k; });
 var DAYMAP = {}; DAYS.forEach(function(d){ DAYMAP[d.id]=d; });
 /* ---------- shared state (Supabase, see korea/setup.sql) ----------
-   Every choice is one key: "pick:d4:a" -> option id, "mode:d5" -> day trip id,
-   "visited:s-x" -> true. Anyone can read the plan; saving needs the trip
+   Every choice is one key: "pick:d4:a" -> option id, "mode:d5" -> day trip id.
+   Anyone can read the plan; saving needs the trip
    password, entered once per device. The page checks for other people's
    changes every few seconds. */
-var LS_OLD = 'kr-trip-2026-27-v2';          // picks saved on one device, before sharing
 var LS_CACHE = 'kr-trip-shared-cache-v1';   // last shared plan this device saw (offline / fast start)
 var LS_PASS = 'kr-trip-pass';
 var FIN = window.FINANCE_CONFIG || {};
 var REMOTE = !!(FIN.SUPABASE_URL && FIN.SUPABASE_ANON_KEY && FIN.SUPABASE_URL.indexOf('YOUR-PROJECT')<0);
 var POLL_MS = 5000;
 
-var S = {picks:{}, modes:{}, visited:{}, hideVisited:false};
+var S = {picks:{}, modes:{}};
 var KV = {}, inflight = {}, pending = {};
 var since = null, flushing = false, loadedOnce = false;
 var sync = REMOTE ? 'loading' : 'local';   // loading | ok | saving | offline | locked | setup | local
-var legacy = null;
 var fromShare = false;
 
 function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function lsSet(k,v){ try{ if(v==null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){} }
 function hasKeys(o){ return !!o && Object.keys(o).length>0; }
 
+function slotOf(d,id){ return d.slots.filter(function(s){ return s.id===id; })[0]; }
+function okPick(d,slotId,v){
+  var sl=slotOf(d,slotId); if(!sl || sl.fixed || !O[v]) return false;
+  if(sl.opts.indexOf(v)>=0) return true;
+  return d.slots.some(function(x){ return (x.opts||[]).some(function(id){ return O[id] && O[id].pairs && O[id].pairs[slotId]===v; }); });
+}
 function rebuild(){
   var all = Object.assign({}, KV, inflight, pending);
-  S = {picks:{}, modes:{}, visited:{}, hideVisited:S.hideVisited};
+  S = {picks:{}, modes:{}};
   Object.keys(all).forEach(function(k){
-    var v=all[k]; if(v==null) return; var p=k.split(':');
-    if(p[0]==='pick' && DAYMAP[p[1]] && O[v]){ S.picks[p[1]]=S.picks[p[1]]||{}; S.picks[p[1]][p[2]]=v; }
-    else if(p[0]==='mode' && DAYMAP[p[1]] && (v==='city' || O[v])) S.modes[p[1]]=v;
-    else if(p[0]==='visited' && O[p[1]]) S.visited[p[1]]=true;
+    var v=all[k]; if(v==null) return; var p=k.split(':'), d=DAYMAP[p[1]]; if(!d) return;
+    if(p[0]==='pick' && okPick(d,p[2],v)){ S.picks[d.id]=S.picks[d.id]||{}; S.picks[d.id][p[2]]=v; }
+    else if(p[0]==='mode' && d.swap && (v==='city' || TRIP_IDS.indexOf(v)>=0)) S.modes[d.id]=v;
   });
 }
 
@@ -1486,25 +1516,22 @@ function flush(){
 }
 function discardPending(){ pending={}; sync = loadedOnce ? 'ok' : (REMOTE ? 'offline' : 'local'); rebuild(); rerender(); }
 
-function setPick(dayId, slotId, optId){ var c={}; c['pick:'+dayId+':'+slotId]=optId; var d=DAYMAP[dayId]; if(d.swap && modeOf(d)!=='city') c['mode:'+dayId]='city'; kvSet(c); }
+function setPick(dayId, slotId, optId){
+  var d=DAYMAP[dayId], c={}, prev=O[pickOf(d,slotOf(d,slotId))], o=O[optId];
+  if(prev && prev.pairs) Object.keys(prev.pairs).forEach(function(k){ c['pick:'+dayId+':'+k]=null; });
+  c['pick:'+dayId+':'+slotId]=optId;
+  if(o.pairs) Object.keys(o.pairs).forEach(function(k){ c['pick:'+dayId+':'+k]=o.pairs[k]; });
+  if(d.swap) c['mode:'+dayId]='city';
+  kvSet(c);
+}
 function setMode(dayId, m){ var c={}; c['mode:'+dayId]=m; kvSet(c); }
-function setVisited(ids, on){ var c={}; ids.forEach(function(id){ c['visited:'+id]= on ? true : null; }); kvSet(c); }
 function pickOf(d,s){ return (S.picks[d.id]&&S.picks[d.id][s.id]) || s.def; }
 function modeOf(d){ return S.modes[d.id] || d.defMode || 'city'; }
 
 (function init(){
   try{ KV = JSON.parse(lsGet(LS_CACHE)||'{}') || {}; }catch(e){ KV={}; }
-  try{ var old=JSON.parse(lsGet(LS_OLD)||'null'); if(old && (hasKeys(old.p)||hasKeys(old.m)||(old.v&&old.v.length))) legacy=old; }catch(e){}
   rebuild();
 })();
-function useLegacy(){
-  var c={}, l=legacy||{};
-  Object.keys(l.p||{}).forEach(function(d){ Object.keys(l.p[d]).forEach(function(sl){ c['pick:'+d+':'+sl]=l.p[d][sl]; }); });
-  Object.keys(l.m||{}).forEach(function(d){ c['mode:'+d]=l.m[d]; });
-  (l.v||[]).forEach(function(id){ c['visited:'+id]=true; });
-  legacy=null; lsSet(LS_OLD,null); kvSet(c); rerender();
-}
-
 /* ---------- sync bar + password box ---------- */
 function syncBar(){
   var el=document.getElementById('syncbar'); if(!el) return;
@@ -1514,7 +1541,6 @@ function syncBar(){
   var m=M[sync]||M.ok;
   var h='<span class="sync-dot">'+m[0]+'</span><span>'+esc(m[1])+'</span>';
   if(sync==='locked') h+='<button class="btn small" data-act="unlock">Unlock</button><button class="btn small" data-act="discard">Undo my change</button>';
-  if(legacy && loadedOnce && !hasKeys(KV) && sync!=='locked') h+='<span style="flex:1"></span><button class="btn small" data-act="uselegacy">Use the picks saved on this device</button><button class="btn small" data-act="droplegacy">No thanks</button>';
   el.className='syncbar noprint s-'+sync; el.innerHTML=h;
 }
 var lockEl=document.getElementById('lock');
@@ -1543,142 +1569,121 @@ if(lockEl){
 
 function chosen(d){
   var m=modeOf(d);
-  if(m!=='city') return [{slot:{id:'trip',label:'Day trip',time:'full day'}, o:O[m], id:m}];
+  if(m!=='city') return [{slot:{id:'trip',label:'Day trip'}, o:O[m], id:m}];
   return d.slots.filter(function(s){return !s.fixed;}).map(function(s){ var id=pickOf(d,s); return {slot:s, o:O[id], id:id}; });
 }
 
-/* ---------- ui ---------- */
-var ui = {tab: fromShare ? 'plan' : 'days', day:'d1', open:{}, mapScope:'day', mapDay:'d1', libCity:'all', libKind:'all', copyText:null};
+/* ---------- helpers ---------- */
+var ui = {tab: fromShare ? 'plan' : 'days', day:'d1', mapScope:'day', mapDay:'d1', libCity:'all', copyText:null};
 var app = document.getElementById('app');
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
 function dayColor(d){ return (d.swap && modeOf(d)!=='city') ? CITY_C.trip : CITY_C[d.city]; }
 function dayHex(d){ return (d.swap && modeOf(d)!=='city') ? HEX.trip : HEX[d.city]; }
-function optColor(o){ return o.kind==='nye' ? CITY_C.nye : CITY_C[o.city]; }
 function links(o){
   var q=encodeURIComponent(o.ko||o.name);
   return '<a class="btn small" target="_blank" rel="noopener" href="https://map.naver.com/p/search/'+q+'">Naver Map</a>'+
          '<a class="btn small" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+q+'">Google Maps</a>';
 }
-function tags(o){
-  var t='<span class="tag">'+esc(KIND_LABEL[o.kind]||o.kind)+'</span>';
-  if(o.time) t+='<span>'+esc(o.time)+'</span>';
-  if(o.fresh) t+='<span class="tag fresh">New for repeat visitors</span>';
-  if(o.classic) t+='<span class="tag classic">First-timer classic</span>';
-  if(S.visited[o.id]) t+='<span class="tag visited">Been there</span>';
-  return t;
-}
-function list(arr){ return '<ul>'+(arr||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'; }
-function optionBody(o, key){
-  var collapsed = (key in ui.open) ? !ui.open[key] : key.indexOf('lib-')===0;
-  return '<div class="card'+(collapsed?' collapsed':'')+'">'+
-    '<h3>'+esc(o.name)+'</h3>'+
-    '<div class="area">'+esc(o.area)+' · '+tags(o)+'</div>'+
+function meta(o){ return '<div class="area"><span>'+esc(o.area)+'</span><span class="tag">'+esc(KIND_LABEL[o.kind])+'</span>'+(o.time?'<span class="muted">'+esc(o.time)+'</span>':'')+'</div>'; }
+function list(arr){ return '<ul>'+arr.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'; }
+function optionCard(o){
+  var cols='';
+  if(o.do && o.do.length && !o.plan) cols+='<div><h4>Do</h4>'+list(o.do)+'</div>';
+  if(o.eat && o.eat.length) cols+='<div><h4>Eat</h4>'+list(o.eat)+'</div>';
+  return '<div class="card">'+
+    '<h3>'+esc(o.name)+'</h3>'+meta(o)+
     '<p class="blurb">'+esc(o.blurb)+'</p>'+
-    (o.getting?'<div class="getting"><b>Getting there:</b> '+esc(o.getting)+'</div>':'')+
-    (o.plan?'<ul class="plan">'+o.plan.map(function(p){return '<li><b>'+esc(p[0])+'</b> '+esc(p[1])+'</li>';}).join('')+'</ul>':'')+
-    '<div class="cols"><div><h4>Do</h4>'+list(o.do)+'</div><div><h4>Eat & drink</h4>'+list(o.eat)+'</div></div>'+
+    (o.getting?'<div class="getting">'+esc(o.getting)+'</div>':'')+
+    (o.plan?'<ul class="plan">'+o.plan.map(function(p){return '<li><b>'+esc(p[0])+'</b>'+esc(p[1])+'</li>';}).join('')+'</ul>':'')+
+    (cols?'<div class="cols">'+cols+'</div>':'')+
     (o.tip?'<div class="tip">'+esc(o.tip)+'</div>':'')+
-    '<div class="actions">'+
-      '<button class="more" data-act="toggle" data-key="'+esc(key)+'">'+(collapsed?'Show things to do & food':'Hide details')+'</button>'+
-      '<span style="flex:1"></span>'+links(o)+
-      '<label class="switch" title="Mark places you visited on your last trip"><input type="checkbox" data-act="visit" data-id="'+o.id+'"'+(S.visited[o.id]?' checked':'')+'> Been there</label>'+
-    '</div></div>';
+    '<div class="actions">'+links(o)+'</div></div>';
 }
 function balance(items){
   var s=0,l=0; items.forEach(function(it){ var m=it.o.mix; if(m==='sights') s+=1; else if(m==='leisure') l+=1; else {s+=.5;l+=.5;} });
   var t=s+l||1;
-  return '<span class="balance" title="Balance of sights vs leisure in your picks">Sights <span class="bar"><i class="s" style="width:'+(s/t*100)+'%"></i><i class="l" style="width:'+(l/t*100)+'%"></i></span> Leisure</span>';
+  return '<span class="balance">Sights <span class="bar"><i class="s" style="width:'+(s/t*100)+'%"></i><i class="l" style="width:'+(l/t*100)+'%"></i></span> Leisure</span>';
 }
+function stripLabel(x){ if(x.city==='busan') return 'Busan'; if(x.city==='transit') return 'To Seoul'; if(x.city==='nye') return 'NYE'; var m=modeOf(x); return m!=='city' ? TRIP_SHORT[m] : 'Seoul'; }
 
-/* ---------- views ---------- */
+/* ---------- days ---------- */
 function vDays(){
-  var d=DAYMAP[ui.day];
+  var d=DAYMAP[ui.day], idx=DAYS.indexOf(d), base=TRIP.bases[d.base];
   var h='<div class="strip">'+DAYS.map(function(x){
-    return '<button class="dcard'+(x.id===ui.day?' on':'')+'" style="--c:'+dayColor(x)+'" data-act="day" data-id="'+x.id+'"><div class="dw">'+x.dow+'</div><div class="dn">'+x.dnum+'</div><div class="dc">'+(x.city==='busan'?'Busan':x.city==='transit'?'→ Seoul':x.city==='nye'?'NYE':(modeOf(x)!=='city'?O[modeOf(x)].area:'Seoul'))+'</div></button>';
+    return '<button class="dcard'+(x.id===ui.day?' on':'')+'" style="--c:'+dayColor(x)+'" data-act="day" data-id="'+x.id+'"><div class="dw">'+x.dow+'</div><div class="dn">'+x.dnum+'</div><div class="dc">'+stripLabel(x)+'</div></button>';
   }).join('')+'</div>';
-  h+='<div class="legend"><span><i class="dot" style="--c:var(--busan)"></i> Busan (3 of you)</span><span><i class="dot" style="--c:var(--transit)"></i> Travel day</span><span><i class="dot" style="--c:var(--seoul)"></i> Seoul (4 of you)</span><span><i class="dot" style="--c:var(--trip)"></i> Day trip</span><span><i class="dot" style="--c:var(--nye)"></i> New Year\'s Eve</span></div>';
-  var idx=DAYS.indexOf(d), base=TRIP.bases[d.base];
-  h+='<div class="dayhead"><div><div class="kicker">'+esc(d.date)+' · Day '+(idx+1)+' of 9</div><h2>'+esc(d.title)+'</h2>'+
-     '<div class="meta"><span class="chip"><i class="dot" style="--c:'+dayColor(d)+'"></i>'+esc(CITY_NAME[d.city])+'</span><span class="chip">👥 '+esc(d.group)+'</span><span class="chip">🛏 '+esc(base.name)+'</span>'+balance(chosen(d))+'</div></div>'+
-     '<div class="daynav noprint"><button class="btn" data-act="prev"'+(idx===0?' disabled':'')+'>← Prev</button><button class="btn" data-act="showmap">Map this day</button><button class="btn" data-act="next"'+(idx===8?' disabled':'')+'>Next →</button></div></div>';
+  h+='<div class="dayhead"><div><div class="kicker">'+esc(d.date)+'</div><h2>'+esc(modeOf(d)!=='city'?O[modeOf(d)].name:d.title)+'</h2>'+
+     '<div class="meta"><span class="chip"><i class="dot" style="--c:'+dayColor(d)+'"></i>'+esc(CITY_NAME[d.city])+'</span><span class="chip">'+esc(d.group)+' people</span><span class="chip">'+esc(base.short)+'</span></div></div>'+
+     '<div class="daynav noprint"><button class="btn" data-act="prev"'+(idx===0?' disabled':'')+'>←</button><button class="btn" data-act="showmap">Map</button><button class="btn" data-act="next"'+(idx===8?' disabled':'')+'>→</button></div></div>';
   h+='<p class="intro">'+esc(d.intro)+'</p>';
   if(d.swap){
     var m=modeOf(d);
-    h+='<div class="modebar"><div class="lbl">Use this day for</div><div class="seg">'+
-      '<button style="--c:var(--seoul)" class="'+(m==='city'?'on':'')+'" data-act="mode" data-id="city">Seoul plan (below)</button>'+
-      TRIP_IDS.map(function(t){ var o=O[t]; var hide=S.hideVisited&&S.visited[t]; if(hide&&m!==t) return ''; var used=usedTripDay(t,d.id);
-        return '<button style="--c:var(--trip)" class="'+(m===t?'on':'')+(S.visited[t]?' visited':'')+'" data-act="mode" data-id="'+t+'" title="'+esc(o.name)+(used?' (already on '+used+')':'')+'">'+esc(o.area)+(used?' ✓':'')+'</button>'; }).join('')+
+    h+='<div class="modebar"><div class="lbl">Plan for this day</div><div class="seg">'+
+      '<button style="--c:var(--seoul)" class="'+(m==='city'?'on':'')+'" data-act="mode" data-id="city">Stay in Seoul</button>'+
+      TRIP_IDS.map(function(t){ var used=usedTripDay(t,d.id);
+        return '<button style="--c:var(--trip)" class="'+(m===t?'on':'')+'" data-act="mode" data-id="'+t+'"'+(used?' title="Also on '+esc(used)+'"':'')+'>'+esc(TRIP_SHORT[t])+(used?' ✓':'')+'</button>'; }).join('')+
       '</div></div>';
-    if(m!=='city'){
-      h+='<div class="tripcard">'+optionBody(O[m],'trip-'+d.id+'-'+m).replace('class="card','class="card tripcard')+'</div>';
-      return h;
-    }
+    if(m!=='city') return h+'<div class="tripcard">'+optionCard(O[m])+'</div>';
   }
   h+='<div class="timeline">';
   d.slots.forEach(function(s){
-    var c = dayColor(d);
-    h+='<div class="slot" style="--c:'+c+'"><div class="when"><b>'+esc(s.label)+'</b>'+esc(s.time)+'</div><div class="body">';
-    if(s.fixed){ h+='<div class="note">'+esc(s.note)+'</div>'; }
+    h+='<div class="slot" style="--c:'+dayColor(d)+'"><div class="when"><b>'+esc(s.label)+'</b><span>'+esc(s.time)+'</span></div><div class="body">';
+    if(s.fixed) h+='<div class="note">'+esc(s.note)+'</div>';
     else{
-      var id=pickOf(d,s), o=O[id];
-      h+=optionBody(o, d.id+'-'+s.id);
-      var alts=s.opts.filter(function(x){ return x!==id && !(S.hideVisited && S.visited[x]); });
-      if(alts.length) h+='<div class="alts"><span class="lbl">Swap for:</span>'+alts.map(function(a){ return '<button class="alt'+(S.visited[a]?' visited':'')+'" data-act="pick" data-day="'+d.id+'" data-slot="'+s.id+'" data-id="'+a+'">'+esc(O[a].name)+'</button>'; }).join('')+'</div>';
+      var id=pickOf(d,s);
+      h+=optionCard(O[id]);
+      var alts=s.opts.filter(function(x){ return x!==id; });
+      if(alts.length) h+='<div class="alts"><span class="lbl">Or</span>'+alts.map(function(a){ return '<button class="alt" data-act="pick" data-day="'+d.id+'" data-slot="'+s.id+'" data-id="'+a+'">'+esc(O[a].name)+'</button>'; }).join('')+'</div>';
     }
     h+='</div></div>';
   });
-  h+='</div>';
-  return h;
+  return h+'</div>';
 }
-function usedTripDay(t, except){
-  var r=''; DAYS.forEach(function(d){ if(d.id!==except && d.swap && modeOf(d)===t) r=d.date; }); return r;
-}
+function usedTripDay(t, except){ var r=''; DAYS.forEach(function(d){ if(d.id!==except && d.swap && modeOf(d)===t) r=d.date; }); return r; }
 
 /* ---------- map ---------- */
 var map=null, layer=null, tileFails=0, tileOk=0, riverLayer=null;
 var RIVER=[[37.583,126.80],[37.567,126.86],[37.556,126.895],[37.548,126.912],[37.535,126.930],[37.523,126.945],[37.517,126.962],[37.513,126.982],[37.516,126.998],[37.526,127.017],[37.530,127.040],[37.527,127.060],[37.520,127.077],[37.518,127.093],[37.531,127.110],[37.547,127.122],[37.565,127.165]];
-var VIEWS={ busan:[[35.07,128.99],[35.20,129.24]], seoul:[[37.495,126.90],[37.59,127.13]], around:[[37.20,126.40],[37.95,129.0]], all:[[34.95,126.30],[37.95,129.30]] };
+var VIEWS={ busan:[[35.07,128.99],[35.20,129.24]], seoul:[[37.495,126.90],[37.59,127.13]], around:[[35.75,126.40],[38.15,129.00]], all:[[34.95,126.30],[38.15,129.30]] };
 function stopsForDay(d){
   var out=[], m=modeOf(d);
-  if(m!=='city'){ var o=O[m]; out.push({name:'Yongsan / Seoul start', lat:37.5299, lng:126.9648, home:true}); o.stops.forEach(function(s){ out.push({name:s[0], lat:s[1], lng:s[2], o:o}); }); return out; }
+  if(m!=='city'){ O[m].stops.forEach(function(s){ out.push({name:s[0], lat:s[1], lng:s[2], o:O[m]}); }); return out; }
   chosen(d).forEach(function(it){ out.push({name:it.o.name, lat:it.o.lat, lng:it.o.lng, o:it.o, slot:it.slot.label}); });
   return out;
 }
-function homeOf(d){ var b=TRIP.bases[d.base]; return {name:b.name, lat:b.lat, lng:b.lng, home:true}; }
+function homeOf(d){ var b=TRIP.bases[d.base]; return {name:b.short, lat:b.lat, lng:b.lng}; }
 function pinIcon(n,color,home){ return L.divIcon({className:'', iconSize:[26,26], iconAnchor:[13,26], popupAnchor:[0,-24], html:'<div class="pin'+(home?' home':'')+'" style="--c:'+color+'"><span>'+(home?'⌂':n)+'</span></div>'}); }
 function dotIcon(color,picked){ return L.divIcon({className:'', iconSize:[18,18], iconAnchor:[9,9], html:'<div class="dotpin'+(picked?' picked':'')+'" style="--c:'+color+'"></div>'}); }
+var TT={className:'maplabel',direction:'right',offset:[10,-14]};
 function vMap(){
-  var h='';
-  h+='<div id="mapwarn"></div><div class="maplayout"><div class="mapside">';
-  h+='<h4>Show</h4><div class="seg" style="margin-bottom:10px">'+
-     '<button class="'+(ui.mapScope==='day'?'on':'')+'" data-act="scope" data-id="day">One day</button>'+
-     '<button class="'+(ui.mapScope==='trip'?'on':'')+'" data-act="scope" data-id="trip">Our whole plan</button>'+
-     '<button class="'+(ui.mapScope==='all'?'on':'')+'" data-act="scope" data-id="all">Every option</button></div>';
+  var h='<div id="mapwarn"></div><div class="maplayout"><div class="mapside">';
+  h+='<div class="seg" style="margin-bottom:12px">'+
+     '<button class="'+(ui.mapScope==='day'?'on':'')+'" data-act="scope" data-id="day">By day</button>'+
+     '<button class="'+(ui.mapScope==='trip'?'on':'')+'" data-act="scope" data-id="trip">Whole plan</button>'+
+     '<button class="'+(ui.mapScope==='all'?'on':'')+'" data-act="scope" data-id="all">All options</button></div>';
   if(ui.mapScope==='day'){
-    h+='<div class="seg" style="margin-bottom:6px">'+DAYS.map(function(d){ return '<button style="--c:'+dayColor(d)+'" class="'+(ui.mapDay===d.id?'on':'')+'" data-act="mapday" data-id="'+d.id+'">'+d.dnum+'</button>'; }).join('')+'</div>';
-    var d=DAYMAP[ui.mapDay], st=stopsForDay(d);
-    h+='<div style="font-weight:700;margin-top:8px">'+esc(d.date)+'</div><div style="font-size:13px;color:var(--muted)">'+esc(d.title)+'</div><ul class="stoplist">';
-    var n=0;
-    if(modeOf(d)==='city'){ var hm=homeOf(d); h+='<li data-act="fly" data-lat="'+hm.lat+'" data-lng="'+hm.lng+'"><span class="n" style="--c:#1c2230">⌂</span><span>'+esc(hm.name)+'<br><small>Base</small></span></li>'; }
-    st.forEach(function(s){ if(s.home) return; n++; h+='<li data-act="fly" data-lat="'+s.lat+'" data-lng="'+s.lng+'"><span class="n" style="--c:'+dayColor(d)+'">'+n+'</span><span>'+esc(s.name)+'<br><small>'+esc(s.slot||(s.o&&s.o.area)||'')+'</small></span></li>'; });
-    h+='</ul><div style="margin-top:10px"><button class="btn small" data-act="day" data-id="'+d.id+'" data-go="days">Edit this day →</button></div>';
+    h+='<div class="seg">'+DAYS.map(function(d){ return '<button style="--c:'+dayColor(d)+'" class="'+(ui.mapDay===d.id?'on':'')+'" data-act="mapday" data-id="'+d.id+'">'+d.dnum+'</button>'; }).join('')+'</div>';
+    var d=DAYMAP[ui.mapDay], n=0;
+    h+='<div class="sidehead">'+esc(d.date)+'</div><ul class="stoplist">';
+    if(modeOf(d)==='city'){ var hm=homeOf(d); h+='<li data-act="fly" data-lat="'+hm.lat+'" data-lng="'+hm.lng+'"><span class="n" style="--c:#1c2230">⌂</span><span>'+esc(hm.name)+'</span></li>'; }
+    stopsForDay(d).forEach(function(s){ n++; h+='<li data-act="fly" data-lat="'+s.lat+'" data-lng="'+s.lng+'"><span class="n" style="--c:'+dayColor(d)+'">'+n+'</span><span>'+esc(s.name)+(s.slot?'<br><small>'+esc(s.slot)+'</small>':'')+'</span></li>'; });
+    h+='</ul><button class="btn small" style="margin-top:10px" data-act="day" data-id="'+d.id+'" data-go="days">Edit this day</button>';
   } else if(ui.mapScope==='trip'){
-    h+='<div style="font-size:13px;color:var(--muted);margin-bottom:6px">Every place you\'ve picked, numbered by date.</div><ul class="stoplist">';
-    DAYS.forEach(function(d){ stopsForDay(d).forEach(function(s){ if(s.home) return; h+='<li data-act="fly" data-lat="'+s.lat+'" data-lng="'+s.lng+'"><span class="n" style="--c:'+dayColor(d)+'">'+d.dnum+'</span><span>'+esc(s.name)+'</span></li>'; }); });
+    h+='<ul class="stoplist">';
+    DAYS.forEach(function(d){ stopsForDay(d).forEach(function(s){ h+='<li data-act="fly" data-lat="'+s.lat+'" data-lng="'+s.lng+'"><span class="n" style="--c:'+dayColor(d)+'">'+d.dnum+'</span><span>'+esc(s.name)+'</span></li>'; }); });
     h+='</ul>';
   } else {
-    h+='<div style="font-size:13px;color:var(--muted)">Every option in the planner. Bigger dots are your current picks. Tap one to use it.</div><div style="margin-top:8px;display:flex;flex-direction:column;gap:4px;font-size:12.5px">'+
-      Object.keys(KIND_HEX).map(function(k){ return '<span><i class="dot" style="--c:'+KIND_HEX[k]+'"></i> '+esc(KIND_LABEL[k])+'</span>'; }).join('')+'</div>';
+    h+='<p class="muted" style="margin:0 0 8px;font-size:13px">Tap a dot to add it to a day. Big dots are current picks.</p><div class="kindlist">'+
+      Object.keys(KIND_HEX).filter(function(k){return k!=='transit';}).map(function(k){ return '<span><i class="dot" style="--c:'+KIND_HEX[k]+'"></i>'+esc(KIND_LABEL[k])+'</span>'; }).join('')+'</div>';
   }
-  h+='<h4 style="margin-top:14px">Zoom to</h4><div class="seg"><button data-act="view" data-id="busan">Busan</button><button data-act="view" data-id="seoul">Seoul</button><button data-act="view" data-id="around">Around Seoul</button><button data-act="view" data-id="all">Whole trip</button></div>';
-  h+='</div><div id="map"></div></div>';
-  return h;
+  h+='<div class="sidehead">Zoom to</div><div class="seg"><button data-act="view" data-id="busan">Busan</button><button data-act="view" data-id="seoul">Seoul</button><button data-act="view" data-id="around">Day trips</button><button data-act="view" data-id="all">All</button></div>';
+  return h+'</div><div id="map"></div></div>';
 }
 function ensureMap(){
   var el=document.getElementById('map'); if(!el || typeof L==='undefined') return;
   if(map){ map.remove(); map=null; }
-  map=L.map(el,{zoomControl:true, attributionControl:true});
-  var tl=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19, subdomains:'abcd', attribution:'&copy; OpenStreetMap contributors &copy; CARTO'});
+  map=L.map(el);
+  var tl=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19, subdomains:'abcd', attribution:'&copy; OpenStreetMap &copy; CARTO'});
   tl.on('tileerror',function(){ tileFails++; if(tileFails>=4 && !tileOk) offlineMode(); });
   tl.on('tileload',function(){ tileOk++; var w=document.getElementById('mapwarn'); if(w) w.innerHTML=''; if(riverLayer){ map.removeLayer(riverLayer); riverLayer=null; } });
   tl.addTo(map);
@@ -1686,8 +1691,8 @@ function ensureMap(){
 }
 function offlineMode(){
   var w=document.getElementById('mapwarn');
-  if(w) w.innerHTML='<div class="mapnote">The street map needs an internet connection, so you only see pins here. Open the page in Safari or Chrome (or from GitHub) and the full map loads. The light-blue line is a rough Han River for orientation.</div>';
-  if(map && !riverLayer){ riverLayer=L.polyline(RIVER,{color:'#8fc3dd',weight:9,opacity:.7}).addTo(map); }
+  if(w) w.innerHTML='<div class="mapnote">Street map needs internet. Open the page in a browser to load it.</div>';
+  if(map && !riverLayer) riverLayer=L.polyline(RIVER,{color:'#8fc3dd',weight:9,opacity:.7}).addTo(map);
 }
 function drawLayers(fit){
   if(!map) return;
@@ -1695,68 +1700,56 @@ function drawLayers(fit){
   layer=L.layerGroup().addTo(map);
   var bounds=[];
   if(ui.mapScope==='day'){
-    var d=DAYMAP[ui.mapDay], st=stopsForDay(d), col=dayHex(d), path=[];
-    var start = modeOf(d)==='city' ? homeOf(d) : st[0];
-    L.marker([start.lat,start.lng],{icon:pinIcon('',col,true)}).bindTooltip(start.name,{className:'maplabel',direction:'right',offset:[10,-14]}).addTo(layer);
-    path.push([start.lat,start.lng]); bounds.push([start.lat,start.lng]);
-    var n=0;
-    st.forEach(function(s){ if(s.home) return; n++;
-      var mk=L.marker([s.lat,s.lng],{icon:pinIcon(n,col)}).addTo(layer);
-      mk.bindTooltip(n+'. '+s.name,{className:'maplabel',direction:'right',offset:[10,-14],permanent:st.length<=6});
-      if(s.o) mk.bindPopup(popupHtml(s.o));
+    var d=DAYMAP[ui.mapDay], st=stopsForDay(d), col=dayHex(d), path=[], city=modeOf(d)==='city';
+    if(city){ var hm=homeOf(d); L.marker([hm.lat,hm.lng],{icon:pinIcon('',col,true)}).bindTooltip(hm.name,TT).addTo(layer); path.push([hm.lat,hm.lng]); bounds.push([hm.lat,hm.lng]); }
+    if(d.id==='d3'){ var hb=TRIP.bases.hotel; path.unshift([hb.lat,hb.lng]); bounds.push([hb.lat,hb.lng]); L.marker([hb.lat,hb.lng],{icon:pinIcon('',HEX.busan,true)}).bindTooltip(hb.short,TT).addTo(layer); }
+    st.forEach(function(s,i){
+      var mk=L.marker([s.lat,s.lng],{icon:pinIcon(i+1,col)}).addTo(layer);
+      mk.bindTooltip((i+1)+'. '+s.name,{className:'maplabel',direction:'right',offset:[10,-14],permanent:st.length<=6});
+      if(s.o && city) mk.bindPopup(popupHtml(s.o));
       path.push([s.lat,s.lng]); bounds.push([s.lat,s.lng]);
     });
-    if(d.id==='d3'){ var hb=TRIP.bases.hotel; path.unshift([hb.lat,hb.lng]); bounds.push([hb.lat,hb.lng]); L.marker([hb.lat,hb.lng],{icon:pinIcon('',HEX.busan,true)}).bindTooltip(hb.name,{className:'maplabel',direction:'right',offset:[10,-14]}).addTo(layer); }
-    if(modeOf(d)==='city' && d.id!=='d9') path.push([start.lat,start.lng]);
+    if(city && d.id!=='d9' && d.id!=='d3') path.push(path[0]);
     L.polyline(path,{color:col,weight:3,opacity:.75,dashArray:'6 7'}).addTo(layer);
   } else if(ui.mapScope==='trip'){
-    DAYS.forEach(function(d){ var col=dayHex(d); stopsForDay(d).forEach(function(s){ if(s.home) return;
-      var mk=L.marker([s.lat,s.lng],{icon:pinIcon(d.dnum,col)}).addTo(layer); mk.bindTooltip(d.date+' · '+s.name,{className:'maplabel',direction:'right',offset:[10,-14]}); if(s.o) mk.bindPopup(popupHtml(s.o)); bounds.push([s.lat,s.lng]); }); });
-    ['hotel','airbnb'].forEach(function(k){ var b=TRIP.bases[k]; L.marker([b.lat,b.lng],{icon:pinIcon('',HEX.seoul,true)}).bindTooltip(b.name,{className:'maplabel',direction:'right',offset:[10,-14]}).addTo(layer); });
+    DAYS.forEach(function(d){ stopsForDay(d).forEach(function(s){
+      var mk=L.marker([s.lat,s.lng],{icon:pinIcon(d.dnum,dayHex(d))}).addTo(layer); mk.bindTooltip(d.date+': '+s.name,TT); if(s.o) mk.bindPopup(popupHtml(s.o)); bounds.push([s.lat,s.lng]); }); });
+    ['hotel','airbnb'].forEach(function(k){ var b=TRIP.bases[k]; L.marker([b.lat,b.lng],{icon:pinIcon('','#1c2230',true)}).bindTooltip(b.short,TT).addTo(layer); });
   } else {
     var picked={}; DAYS.forEach(function(d){ chosen(d).forEach(function(it){ picked[it.id]=true; }); });
-    Object.keys(O).forEach(function(id){ var o=O[id]; if(S.hideVisited&&S.visited[id]) return;
+    Object.keys(O).forEach(function(id){ var o=O[id]; if(o.kind==='transit') return;
       var mk=L.marker([o.lat,o.lng],{icon:dotIcon(KIND_HEX[o.kind],picked[id])}).addTo(layer);
-      mk.bindTooltip(o.name,{className:'maplabel',direction:'right',offset:[8,0]}); mk.bindPopup(popupHtml(o)); bounds.push([o.lat,o.lng]); });
-    ['hotel','airbnb'].forEach(function(k){ var b=TRIP.bases[k]; L.marker([b.lat,b.lng],{icon:pinIcon('','#1c2230',true)}).bindTooltip(b.name,{className:'maplabel',direction:'right',offset:[10,-14]}).addTo(layer); });
+      mk.bindTooltip(o.name,{className:'maplabel',direction:'right',offset:[8,0]}); mk.bindPopup(popupHtml(o)); });
+    ['hotel','airbnb'].forEach(function(k){ var b=TRIP.bases[k]; L.marker([b.lat,b.lng],{icon:pinIcon('','#1c2230',true)}).bindTooltip(b.short,TT).addTo(layer); });
   }
-  if(fit && bounds.length){
-    if(ui.mapScope!=='day'){ map.fitBounds(VIEWS.seoul); }
-    else map.fitBounds(bounds,{padding:[40,40],maxZoom:14});
-  }
+  if(fit){ if(ui.mapScope==='day' && bounds.length) map.fitBounds(bounds,{padding:[40,40],maxZoom:14}); else map.fitBounds(VIEWS.seoul); }
 }
 function usesOf(id){
   var out=[], o=O[id];
-  if(o.kind==='daytrip'){ DAYS.forEach(function(d){ if(d.swap) out.push({d:d, slot:null, on:modeOf(d)===id}); }); }
+  if(o.kind==='daytrip' && o.city==='trip'){ DAYS.forEach(function(d){ if(d.swap) out.push({d:d, slot:null, on:modeOf(d)===id}); }); }
   else DAYS.forEach(function(d){ d.slots.forEach(function(s){ if(s.opts && s.opts.indexOf(id)>=0) out.push({d:d, slot:s, on:modeOf(d)==='city' && pickOf(d,s)===id}); }); });
   return out;
 }
 function useButtons(id){
   return usesOf(id).map(function(u){
-    var lab=u.d.date+(u.slot?' · '+u.slot.label:'');
-    return '<button class="btn small'+(u.on?' on':'')+'" style="--c:'+dayColor(u.d)+'" data-act="'+(u.slot?'pick':'mode')+'" data-day="'+u.d.id+'"'+(u.slot?' data-slot="'+u.slot.id+'"':'')+' data-id="'+(u.slot?id:id)+'">'+(u.on?'✓ ':'')+esc(lab)+'</button>';
+    var lab=u.d.dow+' '+u.d.dnum+(u.slot?' '+u.slot.label:'');
+    return '<button class="btn small'+(u.on?' on':'')+'" style="--c:'+dayColor(u.d)+'" data-act="'+(u.slot?'pick':'mode')+'" data-day="'+u.d.id+'"'+(u.slot?' data-slot="'+u.slot.id+'"':'')+' data-id="'+id+'">'+(u.on?'✓ ':'')+esc(lab)+'</button>';
   }).join('');
 }
-function popupHtml(o){
-  return '<h5>'+esc(o.name)+'</h5><div style="color:#6b6f7a">'+esc(o.area)+' · '+esc(KIND_LABEL[o.kind])+'</div><div style="margin-top:4px">'+esc(o.blurb)+'</div><div class="pk usebtns">'+useButtons(o.id)+'</div>';
-}
+function popupHtml(o){ return '<h5>'+esc(o.name)+'</h5><div class="muted">'+esc(o.area)+'</div><div style="margin-top:4px">'+esc(o.blurb)+'</div><div class="usebtns">'+useButtons(o.id)+'</div>'; }
 
-/* ---------- library ---------- */
+/* ---------- all options ---------- */
 function vLib(){
   var h='<div class="filters"><div class="seg">'+
-    [['all','Everything'],['busan','Busan'],['seoul','Seoul'],['trip','Day trips'],['nye','Countdown spots']].map(function(c){ return '<button class="'+(ui.libCity===c[0]?'on':'')+'" data-act="libcity" data-id="'+c[0]+'">'+c[1]+'</button>'; }).join('')+
-    '</div><span style="flex:1"></span>'+
-    '<button class="btn small" data-act="markclassic">Mark Seoul classics as "been there"</button>'+
-    '<label class="switch"><input type="checkbox" data-act="hidevisited"'+(S.hideVisited?' checked':'')+'> Hide places we\'ve been</label></div>';
-  var groups=[['busan','Busan'],['seoul','Seoul'],['nye','New Year\'s Eve spots'],['trip','Day trips from Seoul']];
-  groups.forEach(function(g){
+    [['all','All'],['busan','Busan'],['seoul','Seoul'],['trip','Day trips'],['nye','Countdown']].map(function(c){ return '<button class="'+(ui.libCity===c[0]?'on':'')+'" data-act="libcity" data-id="'+c[0]+'">'+c[1]+'</button>'; }).join('')+'</div></div>';
+  [['trip','Day trips from Seoul'],['busan','Busan'],['seoul','Seoul'],['nye','Countdown spots']].forEach(function(g){
     if(ui.libCity!=='all' && ui.libCity!==g[0]) return;
     var ids=Object.keys(O).filter(function(id){ var o=O[id]; if(o.kind==='transit') return false; if(g[0]==='nye') return o.kind==='nye'; if(g[0]==='trip') return o.city==='trip'; return o.city===g[0] && o.kind!=='nye'; });
-    if(S.hideVisited) ids=ids.filter(function(id){return !S.visited[id];});
-    if(!ids.length) return;
-    h+='<h3 class="section-h">'+g[1]+' <span style="font-size:14px;color:var(--muted);font-family:var(--body)">'+ids.length+' options</span></h3><div class="grid">';
+    h+='<h3 class="section-h">'+g[1]+'</h3><div class="grid">';
     ids.forEach(function(id){ var o=O[id];
-      h+='<div>'+optionBody(o,'lib-'+id)+'<div class="usebtns"><span style="font-size:12px;color:var(--muted);font-weight:600;align-self:center">Use on:</span>'+useButtons(id)+'</div></div>';
+      h+='<div class="card mini"><h3>'+esc(o.name)+'</h3>'+meta(o)+'<p class="blurb">'+esc(o.blurb)+'</p>'+
+        (o.eat&&o.eat.length?'<p class="eatline">Eat: '+esc(o.eat.slice(0,2).join(', '))+'</p>':'')+
+        (usesOf(id).length?'<div class="usebtns"><span class="muted">Add to</span>'+useButtons(id)+'</div>':'')+'</div>';
     });
     h+='</div>';
   });
@@ -1767,139 +1760,117 @@ function vLib(){
 function vNYE(){
   var d=DAYMAP.d7, slot=d.slots.filter(function(s){return s.id==='n';})[0], cur=pickOf(d,slot);
   var rows=[
-    ['nye-seokchon','Right under the tower','★★★★★','Very heavy','Hard (crowd control)'],
-    ['nye-hangang','~1.5 km, across open riverside','★★★★','Medium','OK (walk to Sports Complex / Jamsilsaenae)'],
-    ['nye-olympic','~1.5 km, wide plaza','★★★★','Medium','OK'],
-    ['nye-ttukseom','~3–4 km, across the river','★★★','Lighter','Easier (Line 7 → Line 6)'],
-    ['nye-ddp','Own (smaller) rooftop show','★★★','Heavy','Easy (close to Itaewon)'],
-    ['nye-bosingak','No fireworks, bell & media show','★★','Extreme','Hard (station skipped)']
+    ['nye-seokchon','Right below','★★★★★','Very heavy','Hard'],
+    ['nye-hangang','1.5 km, by the river','★★★★','Medium','OK'],
+    ['nye-olympic','1.5 km, open plaza','★★★★','Medium','OK'],
+    ['nye-ttukseom','3 to 4 km, across the river','★★★','Light','Easy'],
+    ['nye-ddp','Own smaller show','★★★','Heavy','Easy'],
+    ['nye-bosingak','No fireworks','★★','Extreme','Hard']
   ];
   var h='<div class="nyehero"><svg class="spark" viewBox="0 0 200 200" aria-hidden="true">'+
     Array.apply(null,{length:16}).map(function(_,i){ var a=i/16*Math.PI*2; return '<line x1="100" y1="100" x2="'+(100+Math.cos(a)*90).toFixed(1)+'" y2="'+(100+Math.sin(a)*90).toFixed(1)+'" stroke="#ffd98a" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 8"/>'; }).join('')+
-    '</svg><div class="kicker" style="color:rgba(255,255,255,.7)">Thu 31 Dec 2026 → Fri 1 Jan 2027</div><h2>Countdown to 2027</h2>'+
-    '<p>Seoul\'s fireworks are at <b>Lotte World Tower</b> in Jamsil. They launch from the top of the 555 m tower at midnight, after a countdown with lasers and a media facade. They are not over the Han River itself, but you can watch them from riverside parks.</p>'+
-    '<p>This year should be big: a 7 Dec report says Lotte is preparing a much larger show, on the scale of its biggest years, with Hanwha handling the pyrotechnics.</p></div>';
-  h+='<div class="factrow"><div class="fact"><b>23:30</b>Countdown event begins at the Seokchon Lake East waterside stage (Songpa-gu calendar)</div><div class="fact"><b>00:00</b>Fireworks from the tower top. Last year\'s burst was about 90 seconds; this year is expected to be bigger</div><div class="fact"><b>≈02:00</b>Last year\'s extended subway/bus service. The 2026 plan isn\'t announced yet</div></div>';
-  h+='<h3 class="section-h">Where to watch: pick one</h3><table class="cmp"><thead><tr><th>Spot</th><th class="hide-sm">View of the tower</th><th>Fireworks</th><th class="hide-sm">Crowds</th><th>Getting home</th><th></th></tr></thead><tbody>'+
-    rows.map(function(r){ var o=O[r[0]]; return '<tr class="'+(cur===r[0]?'on':'')+'"><td><b>'+esc(o.name)+'</b><br><span style="color:var(--muted);font-size:12.5px">'+esc(o.blurb)+'</span></td><td class="hide-sm">'+esc(r[1])+'</td><td class="stars">'+r[2]+'</td><td class="hide-sm">'+esc(r[3])+'</td><td>'+esc(r[4])+'</td><td><button class="btn small'+(cur===r[0]?' primary':'')+'" data-act="pick" data-day="d7" data-slot="n" data-id="'+r[0]+'">'+(cur===r[0]?'✓ Our spot':'Choose')+'</button></td></tr>'; }).join('')+
+    '</svg><div class="kicker" style="color:rgba(255,255,255,.7)">Thu 31 Dec</div><h2>Countdown to 2027</h2>'+
+    '<p>The fireworks launch from the top of Lotte World Tower in Jamsil at midnight. Lotte says this year\'s show will be much bigger than last year.</p></div>';
+  h+='<div class="factrow"><div class="fact"><b>23:30</b>Countdown stage opens at Seokchon Lake</div><div class="fact"><b>00:00</b>Fireworks from the tower top</div><div class="fact"><b>02:00</b>Late subway last year. This year\'s hours come out late Dec</div></div>';
+  h+='<h3 class="section-h">Where to watch</h3><table class="cmp"><thead><tr><th>Spot</th><th class="hide-sm">Tower</th><th>View</th><th class="hide-sm">Crowd</th><th>Home</th><th></th></tr></thead><tbody>'+
+    rows.map(function(r){ var o=O[r[0]]; return '<tr class="'+(cur===r[0]?'on':'')+'"><td><b>'+esc(o.name)+'</b><br><span class="muted" style="font-size:12.5px">'+esc(o.blurb)+'</span></td><td class="hide-sm">'+esc(r[1])+'</td><td class="stars">'+r[2]+'</td><td class="hide-sm">'+esc(r[3])+'</td><td>'+esc(r[4])+'</td><td><button class="btn small'+(cur===r[0]?' primary':'')+'" data-act="pick" data-day="d7" data-slot="n" data-id="'+r[0]+'">'+(cur===r[0]?'✓ Ours':'Pick')+'</button></td></tr>'; }).join('')+
     '</tbody></table>';
-  h+='<h3 class="section-h">Your pick</h3>'+optionBody(O[cur],'nye-detail');
-  h+='<h3 class="section-h">Other ways to ring in 2027</h3><div class="grid">'+
-    '<div class="card"><h3>Seoul Light Gwanghwamun countdown</h3><p class="blurb">Media facade plus artist performances on the north stage of Gwanghwamun Square, 23:00–00:30. No fireworks.</p></div>'+
-    '<div class="card"><h3>Myeongdong (Shinsegae Square)</h3><p class="blurb">KBS countdown with lights, K-pop and fireworks has run here before. This year\'s details and free tickets usually come out mid-December.</p></div>'+
-    '<div class="card"><h3>Lotte World Adventure party</h3><p class="blurb">The indoor theme park stays open late on 31 Dec with a countdown event, steps from the tower. You can watch the tower show after.</p></div>'+
-    '<div class="card"><h3>Hangang Night Sauna, 31 Dec session</h3><p class="blurb">Sauna by the river at Ttukseom (sessions to 22:00), then walk to the Ttukseom viewpoint for midnight. Register 10–30 Dec.</p></div></div>';
-  h+='<h3 class="section-h">Survival kit</h3><div class="tips"><div class="card"><ul><li>Expect around −5 to −10°C with wind chill by the river: thermals, hat, gloves, hand warmers.</li><li>Pick a fallback meeting point (a named convenience store) in case phones die or the network jams.</li><li>Eat dinner before 20:00 or book: Songridan-gil fills up.</li></ul></div><div class="card"><ul><li>After midnight, walk 1–2 stations away from the crowd before boarding.</li><li>Charge a power bank; phones die fast in the cold.</li><li>Check the Seoul / Songpa notices around 29–30 Dec for the final programme, road closures and subway hours.</li></ul></div></div>';
+  h+='<h3 class="section-h">Survival kit</h3><div class="card"><ul class="checks"><li>Thermals, hat, gloves, hand warmers. Minus 10°C by the river.</li><li>Agree a meeting point. The network jams at midnight.</li><li>Eat by 20:00 or book. Be at your spot by 22:30.</li><li>After midnight, walk 1 or 2 stations before boarding.</li><li>Check final times and closures around 29 Dec.</li></ul></div>';
   return h;
 }
 
-/* ---------- plan ---------- */
+/* ---------- our plan ---------- */
 function planText(){
-  var t='🇰🇷 Busan → Seoul · 25 Dec – 3 Jan\n';
+  var t='Busan to Seoul, 25 Dec to 3 Jan\n';
   DAYS.forEach(function(d){
-    t+='\n'+d.date+' — '+d.title+'\n';
     var m=modeOf(d);
-    if(m!=='city'){ var o=O[m]; t+='  Day trip: '+o.name+'\n'; o.plan.forEach(function(p){ t+='   '+p[0]+'  '+p[1]+'\n'; }); return; }
-    d.slots.forEach(function(s){ if(s.fixed){ return; } var o=O[pickOf(d,s)]; t+='  • '+s.label+': '+o.name+'\n'; });
+    t+='\n'+d.date+': '+(m!=='city'?O[m].name:d.title)+'\n';
+    if(m!=='city'){ O[m].plan.forEach(function(p){ t+='  '+p[0]+'  '+p[1]+'\n'; }); return; }
+    d.slots.forEach(function(s){ if(!s.fixed) t+='  '+s.label+': '+O[pickOf(d,s)].name+'\n'; });
   });
   return t;
 }
 function shareURL(){ return location.href.split('#')[0]; }
 function vPlan(){
   var h='';
-  if(fromShare) h+='<div class="banner">You opened a shared plan. Any changes you make stay on your device until you share a new link. <button class="btn small" data-act="mine">Start from the default plan instead</button></div>';
+  if(fromShare) h+='<div class="banner">You\'re viewing a shared plan. <button class="btn small" data-act="mine">Reset to default</button></div>';
   var all=[]; DAYS.forEach(function(d){ all=all.concat(chosen(d)); });
-  h+='<div class="sharebar noprint"><b style="margin-right:4px">Share with the group</b><button class="btn primary small" data-act="copylink">Copy link</button><button class="btn small" data-act="copytext">Copy as text</button><button class="btn small" data-act="print">Print / save PDF</button><span style="flex:1"></span>'+balance(all)+'</div>';
+  h+='<div class="sharebar noprint"><button class="btn primary small" data-act="copylink">Copy link</button><button class="btn small" data-act="copytext">Copy as text</button><button class="btn small" data-act="print">Save PDF</button><span style="flex:1"></span>'+balance(all)+'</div>';
   if(ui.copyText) h+='<textarea class="copybox" readonly>'+esc(ui.copyText)+'</textarea>';
-  h+='<div class="card" style="padding:4px 18px 8px">';
+  h+='<div class="card plancard">';
   DAYS.forEach(function(d){
     var m=modeOf(d);
-    h+='<div class="planday" style="--c:'+(m!=='city'?CITY_C.trip:dayColor(d))+'"><div class="pd"><span>'+d.dow+'</span><b>'+d.dnum+'</b><span>'+(d.dnum==='1'||d.dnum==='2'?'Jan':'Dec')+'</span></div><div><h3>'+esc(m!=='city'?O[m].name:d.title)+'</h3><ol>';
-    if(m!=='city'){ O[m].plan.forEach(function(p){ h+='<li><i>'+esc(p[0])+'</i><span>'+esc(p[1])+'</span></li>'; }); }
+    h+='<div class="planday" style="--c:'+dayColor(d)+'"><div class="pd"><span>'+d.dow+'</span><b>'+d.dnum+'</b><span>'+d.mon+'</span></div><div><h3>'+esc(m!=='city'?O[m].name:d.title)+'</h3><ol>';
+    if(m!=='city') O[m].plan.forEach(function(p){ h+='<li><i>'+esc(p[0])+'</i><span>'+esc(p[1])+'</span></li>'; });
     else d.slots.forEach(function(s){
       if(s.fixed) return;
       var o=O[pickOf(d,s)];
-      h+='<li><i>'+esc(s.label)+'</i><span><b>'+esc(o.name)+'</b> <span style="color:var(--muted)">· '+esc(o.area)+'</span>'+(o.eat&&o.eat[0]?'<br><span style="font-size:12.5px;color:#555">🍜 '+esc(o.eat[0])+'</span>':'')+'</span></li>';
+      h+='<li><i>'+esc(s.label)+'</i><span><b>'+esc(o.name)+'</b>'+(o.eat&&o.eat[0]?'<span class="eat">'+esc(o.eat[0])+'</span>':'')+'</span></li>';
     });
     h+='</ol></div></div>';
   });
-  h+='</div>';
-  return h;
+  return h+'</div>';
 }
 
 /* ---------- tips ---------- */
 function vTips(){
+  function c(t,items){ return '<div class="card"><h3>'+t+'</h3><ul>'+items.map(function(i){return '<li>'+i+'</li>';}).join('')+'</ul></div>'; }
   return '<div class="tips">'+
-  '<div class="card"><h3>📌 Book now</h3><ul><li><b>KTX Busan → Seoul, Sun 27 Dec</b> on Korail (letskorail.com). Holiday-week weekend trains sell out.</li><li><b>Sky Capsule</b> time slot (Day 1), free cancellation up to 3 days before.</li><li><b>Hangang Night Sauna</b>: registration 10–30 Dec, if you want it.</li><li><b>Changdeokgung Secret Garden</b> tour (Day 6).</li><li>NYE dinner near Jamsil, and Garden of Morning Calm tickets.</li></ul></div>'+
-  '<div class="card"><h3>🚇 Getting around</h3><ul><li>Use <b>Naver Map</b> or KakaoMap for directions. Google Maps works for searching, but its walking and driving directions are limited in Korea.</li><li>Get a T-money or WOWPASS card for subway and bus.</li><li><b>Kakao T</b> for taxis. In Busan, 3 people sharing a taxi often costs about the same as the subway and saves lots of time.</li><li>In Seoul with 4 people plus suitcases, book a large taxi / van on Kakao T.</li></ul></div>'+
-  '<div class="card"><h3>🧥 Weather</h3><ul><li>Busan: mild for Korea, roughly 0–10°C, sunny, windy by the sea.</li><li>Seoul: often below zero, and it can drop to −10°C or lower with wind chill. Pack thermals, gloves and a hat.</li><li>Gapyeong / ski areas are colder than Seoul.</li></ul></div>'+
-  '<div class="card"><h3>🏨 Bases</h3><ul><li><b>Busan:</b> '+esc(TRIP.bases.hotel.name)+', '+esc(TRIP.bases.hotel.addr)+'. '+esc(TRIP.bases.hotel.note)+'</li><li><b>Seoul:</b> '+esc(TRIP.bases.airbnb.addr)+'. '+esc(TRIP.bases.airbnb.note)+'</li></ul></div>'+
-  '<div class="card"><h3>✈️ The last night</h3><ul><li>Our flight leaves Incheon <b>T1</b> at 02:25 on Sun 3 Jan, so Sat 2 Jan is a full day.</li><li>Aim to be at T1 by ~23:00–23:30. Check the AREX last-train times for the day (the express stops earlier than the all-stop).</li><li>Store bags at a station locker / luggage service near where you spend the day.</li></ul></div>'+
-  '<div class="card"><h3>🎄 Holidays</h3><ul><li>25 Dec and 1 Jan are public holidays: expect crowds and some closures.</li><li>Palaces: Gyeongbokgung is closed Tuesdays, Changdeokgung Mondays.</li><li>Tax refunds: many shops do instant refunds at the till; bring your passport.</li></ul></div>'+
+  c('Book now',['KTX Busan to Seoul on 27 Dec (letskorail.com)','Sky Capsule slot for 25 Dec','Secret Garden tour for 30 Dec','Van for the day trip, if you pick Pocheon','NYE dinner near Jamsil']) +
+  c('Getting around',['Naver Map or KakaoMap for directions','T-money or WOWPASS for subway and bus','Kakao T for taxis. In Busan, a taxi for 3 costs about the same as the subway.','Book a large taxi in Seoul when you have suitcases']) +
+  c('Weather',['Busan: about 0 to 10°C, sunny and windy','Seoul: often below zero, down to minus 10°C','Day trips are colder than Seoul']) +
+  c('Stays',['<b>Busan:</b> '+esc(TRIP.bases.hotel.addr)+'. '+esc(TRIP.bases.hotel.note),'<b>Seoul:</b> '+esc(TRIP.bases.airbnb.addr)+'. '+esc(TRIP.bases.airbnb.note)]) +
+  c('Last night',['Our flight leaves Incheon T1 at 02:25 on 3 Jan','Be at T1 by 23:00','Check AREX last trains on the day']) +
+  c('Holidays',['25 Dec and 1 Jan are public holidays','Gyeongbokgung closed Tue, Changdeokgung closed Mon','Instant tax refunds in many shops, bring your passport']) +
   '</div>';
 }
 
 /* ---------- render ---------- */
-var TABS=[['days','Days'],['map','Map'],['lib','All options'],['nye','NYE countdown'],['plan','Our plan'],['tips','Tips']];
+var TABS=[['days','Days'],['map','Map'],['lib','All options'],['nye','NYE'],['plan','Our plan'],['tips','Tips']];
 function render(){
   var y=window.scrollY;
   var h='<nav class="tabs noprint"><div class="wrap">'+TABS.map(function(t){ return '<button class="'+(ui.tab===t[0]?'on':'')+'" data-act="tab" data-id="'+t[0]+'">'+t[1]+'</button>'; }).join('')+'</div></nav><main><div class="wrap"><div id="syncbar"></div>';
-  if(ui.tab==='days') h+=vDays();
-  else if(ui.tab==='map') h+=vMap();
-  else if(ui.tab==='lib') h+=vLib();
-  else if(ui.tab==='nye') h+=vNYE();
-  else if(ui.tab==='plan') h+=vPlan();
-  else h+=vTips();
-  h+='</div></main>';
-  app.innerHTML=h;
+  h+= ui.tab==='days'?vDays(): ui.tab==='map'?vMap(): ui.tab==='lib'?vLib(): ui.tab==='nye'?vNYE(): ui.tab==='plan'?vPlan(): vTips();
+  app.innerHTML=h+'</div></main>';
   syncBar();
   if(ui.tab==='map'){ tileFails=0; tileOk=0; riverLayer=null; setTimeout(ensureMap,0); }
   window.scrollTo(0,y);
 }
-function refreshMapSide(){ var side=document.querySelector('.mapside'); if(side){ var keep=side.scrollTop; var tmp=document.createElement('div'); tmp.innerHTML=vMap(); var ns=tmp.querySelector('.mapside'); side.innerHTML=ns.innerHTML; side.scrollTop=keep; } }
+function toast(msg){ var t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(function(){ t.remove(); },2000); }
+function copy(txt, ok){ try{ navigator.clipboard.writeText(txt).then(function(){ toast(ok); }, function(){ ui.copyText=txt; render(); }); }catch(e){ ui.copyText=txt; render(); } }
+function scrollTop(){ var n=document.querySelector('nav.tabs'); var top=n?n.offsetTop:0; if(window.scrollY>top) window.scrollTo(0,top); }
 function rerender(){
-  if(ui.tab==='map' && map){ drawLayers(false); refreshMapSide(); syncBar(); return; }
-  var a=document.activeElement; if(a && a.tagName==='TEXTAREA') { syncBar(); return; }
+  if(ui.tab==='map' && map){ drawLayers(false); refreshSide(); syncBar(); return; }
+  var a=document.activeElement; if(a && a.tagName==='TEXTAREA'){ syncBar(); return; }
   render();
 }
-function toast(msg){ var t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(function(){ t.remove(); },2200); }
-function copy(txt, ok){
-  try{ navigator.clipboard.writeText(txt).then(function(){ toast(ok); }, function(){ ui.copyText=txt; render(); }); }catch(e){ ui.copyText=txt; render(); }
-}
-function scrollTop(){ var n=document.querySelector('nav.tabs'); var top=n?n.offsetTop:0; if(window.scrollY>top) window.scrollTo(0,top); }
+function refreshSide(){ var side=document.querySelector('.mapside'); if(!side) return; var keep=side.scrollTop, tmp=document.createElement('div'); tmp.innerHTML=vMap(); side.innerHTML=tmp.querySelector('.mapside').innerHTML; side.scrollTop=keep; }
 
 document.addEventListener('click',function(e){
-  var t=e.target.closest('[data-act]'); if(!t || t.tagName==='INPUT') return;
+  var t=e.target.closest('[data-act]'); if(!t) return;
   var a=t.getAttribute('data-act'), id=t.getAttribute('data-id');
   if(a==='tab'){ ui.tab=id; ui.copyText=null; if(id==='map') ui.mapDay=ui.day; render(); scrollTop(); return; }
-  if(a==='day'){ ui.day=id; if(t.getAttribute('data-go')) ui.tab='days'; render(); if(t.getAttribute('data-go')) scrollTop(); return; }
+  if(a==='day'){ ui.day=id; var go=t.getAttribute('data-go'); if(go) ui.tab='days'; render(); if(go) scrollTop(); return; }
   if(a==='prev'||a==='next'){ var i=DAYS.indexOf(DAYMAP[ui.day])+(a==='next'?1:-1); if(DAYS[i]){ ui.day=DAYS[i].id; render(); scrollTop(); } return; }
   if(a==='showmap'){ ui.tab='map'; ui.mapScope='day'; ui.mapDay=ui.day; render(); scrollTop(); return; }
-  if(a==='pick'){ setPick(t.getAttribute('data-day'), t.getAttribute('data-slot'), id); var dd=DAYMAP[t.getAttribute('data-day')];
-    if(ui.tab==='map'){ drawLayers(false); toast('Added to '+dd.date); refreshMapSide(); map && map.closePopup(); return; }
-    if(ui.tab!=='days') toast('Added to '+dd.date); render(); return; }
-  if(a==='mode'){ var dayId=t.getAttribute('data-day')||ui.day; setMode(dayId,id); if(ui.tab==='map'){ drawLayers(false); map&&map.closePopup(); toast(O[id]?O[id].area+' on '+DAYMAP[dayId].date:'Updated'); return; } if(ui.tab!=='days') toast((O[id]?O[id].area:'Seoul plan')+' on '+DAYMAP[dayId].date); render(); return; }
-  if(a==='toggle'){ var k=t.getAttribute('data-key'); var wasCol=(k in ui.open)?!ui.open[k]:k.indexOf('lib-')===0; ui.open[k]=wasCol; render(); return; }
+  if(a==='pick'||a==='mode'){
+    var dayId=t.getAttribute('data-day')||ui.day, dd=DAYMAP[dayId];
+    if(a==='pick') setPick(dayId, t.getAttribute('data-slot'), id); else setMode(dayId, id);
+    if(ui.tab==='map'){ drawLayers(false); refreshSide(); map&&map.closePopup(); toast('Updated '+dd.date); return; }
+    if(ui.tab!=='days') toast('Updated '+dd.date);
+    render(); return;
+  }
   if(a==='scope'){ ui.mapScope=id; render(); return; }
   if(a==='mapday'){ ui.mapDay=id; ui.day=id; render(); return; }
   if(a==='view'){ map && map.fitBounds(VIEWS[id]); return; }
-  if(a==='fly'){ map && map.flyTo([+t.getAttribute('data-lat'), +t.getAttribute('data-lng')], 15, {duration:.6}); return; }
+  if(a==='fly'){ map && map.flyTo([+t.getAttribute('data-lat'), +t.getAttribute('data-lng')], 14, {duration:.6}); return; }
   if(a==='libcity'){ ui.libCity=id; render(); return; }
-  if(a==='markclassic'){ var cl=Object.keys(O).filter(function(k){ return O[k].classic; }); setVisited(cl,true); render(); toast(cl.length+' classic Seoul spots marked'); return; }
+  if(a==='copylink'){ copy(shareURL(),'Link copied'); return; }
+  if(a==='copytext'){ copy(planText(),'Plan copied'); return; }
+  if(a==='print'){ window.print(); return; }
   if(a==='unlock'){ openPass(); return; }
   if(a==='discard'){ discardPending(); return; }
-  if(a==='uselegacy'){ useLegacy(); toast('Your saved picks are now the group plan'); return; }
-  if(a==='droplegacy'){ legacy=null; lsSet(LS_OLD,null); syncBar(); return; }
-  if(a==='copylink'){ copy(shareURL(),'Link copied. Everyone who opens it sees the same plan'); return; }
-  if(a==='copytext'){ copy(planText(),'Plan copied as text'); return; }
-  if(a==='print'){ window.print(); return; }
-  });
-document.addEventListener('change',function(e){
-  var t=e.target; var a=t.getAttribute('data-act');
-  if(a==='visit'){ setVisited([t.getAttribute('data-id')], t.checked); render(); }
-  if(a==='hidevisited'){ S.hideVisited=t.checked; render(); }
 });
-document.documentElement.classList.add('js');
 render();
 if(REMOTE){
   refreshFromServer(true);
